@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="lt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A „Plotis“ – IDENTO STUDIO prototipas</title><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fff'/%3E%3Crect x='19' y='4' width='26' height='56' fill='%23D4290F'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="preload" as="image" href="../img/f-azuolas-390.webp">
+<style>
+:root{--bg:#fff;--ink:#131217;--mute:#5d5b66;--line:#d9d8de;--red:#d4290f;--m:16px;--head:64px;
+--display:"Anybody",sans-serif;--text:"Schibsted Grotesk",sans-serif;
+--s0:1rem;--s1:1.125rem;--s2:clamp(1.375rem,1.1rem + 1vw,1.75rem);--s3:clamp(2rem,1.4rem + 2.4vw,3.5rem);--s4:clamp(2.35rem,1.5rem + 3.3vw,4.25rem);
+--out:cubic-bezier(.23,1,.32,1);--H:min(calc(100svh - 478px),380px)}
+@media(min-width:900px){:root{--m:32px;--head:72px;--H:min(calc((100vw - 64px)*.3126),calc(100svh - 380px))}}
+*{box-sizing:border-box;margin:0}html{background:var(--bg);scroll-padding-top:var(--head)}
+body{font:400 var(--s0)/1.55 var(--text);color:var(--ink);overflow-x:clip}
+a{color:inherit;text-underline-offset:.22em}img{display:block;max-width:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}::selection{background:var(--red);color:#fff}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:99;background:#fff;padding:12px}
+header{position:sticky;top:0;z-index:20;height:var(--head);background:var(--bg);display:flex;align-items:center;justify-content:space-between;padding:0 var(--m)}
+.logo{display:flex;align-items:center;gap:3px;height:44px}.logo svg{height:26px;width:auto}
+nav{display:flex;gap:4px}nav a{padding:10px 12px;min-height:44px;display:flex;align-items:center;text-decoration:none;font-weight:500;background:linear-gradient(var(--red),var(--red)) 12px 50%/0 18px no-repeat;transition:background-size .18s,padding .18s var(--out)}
+@media(hover:hover){nav a:hover{background-size:7px 18px;padding-left:26px;padding-right:0}}
+@media(max-width:560px){nav a:not(.k){display:none}}
+h1,h2,h3{font-family:var(--display);font-stretch:92%;font-weight:750;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;background:var(--red);color:#fff;font-weight:650;text-decoration:none;transition:background .16s,transform .14s var(--out)}.btn:active{transform:scale(.98)}
+@media(hover:hover){.btn:hover{background:#a91e09}}
+.lnk{display:inline-flex;align-items:center;min-height:52px;font-weight:600}
+/* hero */
+.hero{position:relative;margin-top:calc(var(--head)*-1)}.anim .hero{height:330svh}
+.stage{position:relative;height:100svh;min-height:640px;overflow:clip}.anim .stage{position:sticky;top:0}
+.say{position:absolute;inset:calc(var(--head) + 20px) var(--m) auto}
+.say h1{font-size:var(--s4)}.say p{margin-top:16px;max-width:36ch;font-size:var(--s1);color:var(--mute)}
+.act{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:20px}
+@media(min-width:900px){.say{display:grid;grid-template-columns:7fr 4fr;grid-template-rows:auto 1fr;gap:0 6%;top:calc(var(--head) + 36px)}.say h1{grid-row:span 2;max-width:none;font-size:clamp(3.25rem,5.2vw,5.5rem)}.say .act{align-self:start}.say p{margin-top:8px}}
+.mark{position:absolute;left:var(--m);bottom:var(--m);height:var(--H);display:flex}
+.ibox{height:100%;aspect-ratio:390/844;overflow:hidden;background:var(--red)}.ibox img{width:100%;height:auto}
+.dento{height:100%;margin-left:calc(var(--H)*.052);will-change:transform}.dento svg{height:100%;width:auto;display:block}
+.win{display:none}.anim .win{display:block;position:absolute;left:0;top:var(--head);width:100%;height:calc(100% - var(--head));clip-path:inset(100% 100% 0 0);will-change:clip-path}
+.win img{position:absolute;left:0;top:0;width:100%;height:auto;transform-origin:0 0;visibility:hidden}.win img.on{visibility:visible}
+.edge{display:none}.anim .edge{display:block;position:absolute;left:0;top:0;opacity:0;font-weight:650;font-variant-numeric:tabular-nums;background:var(--red);color:#fff;padding:5px 10px;white-space:nowrap}
+.note{display:none}.anim .note{display:block;pointer-events:none;position:absolute;left:var(--m);right:var(--m);top:calc(var(--head) + 28px);opacity:0;font:750 var(--s3)/1.12 var(--display);font-stretch:92%;letter-spacing:-.02em}
+@media(max-width:899px){.anim #darbai{position:relative;margin-top:calc(-100svh + var(--head) + 124px + 62.5vw)}}
+.cap{padding:28px var(--m) 0;display:grid;gap:12px 6%}
+@media(min-width:900px){.cap{grid-template-columns:5fr 4fr 2fr;align-items:start;padding-top:40px}}
+.cap h2,.proj h2{font-size:var(--s3)}.kind{color:var(--mute)}
+.static{display:none}html:not(.anim) .static{display:flex;gap:12px;padding:24px var(--m) 0;align-items:flex-end}.static img:first-child{width:calc(100% - 26% - 12px);height:auto}.static img:last-child{width:26%;height:auto}
+/* pull */
+.proj{padding:clamp(88px,12vw,176px) var(--m) 0}.proj .top{display:grid;gap:12px 6%;margin-bottom:28px}
+@media(min-width:900px){.proj .top{grid-template-columns:5fr 6fr;align-items:end}}
+.pull{position:relative;max-width:calc((100svh - 220px)*1.6);--w:100;contain:layout paint}
+.pull .fr{position:relative;width:100%;aspect-ratio:var(--ar,16/10);overflow:hidden;background:#ececf0}
+.pull .view{position:absolute;inset:0;clip-path:inset(0)}.pull .view img{position:absolute;left:0;top:0;width:100%;height:auto;transform-origin:0 0;visibility:hidden}.pull .view img.on{visibility:visible}
+.pull .bar{position:absolute;top:0;bottom:0;left:0;width:10px;margin-left:-10px;background:var(--red);pointer-events:none}
+.pull input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y;margin:0}
+.pull:has(input:focus-visible) .bar{outline:3px solid var(--ink);outline-offset:2px}
+.read{display:flex;justify-content:space-between;gap:16px;padding-top:12px;font-weight:600}.read output{font-variant-numeric:tabular-nums}
+.quick{display:flex;gap:8px;padding-top:8px}.quick button{font:600 1rem var(--text);min-height:44px;padding:0 16px;background:none;border:1.5px solid var(--ink);color:inherit;cursor:pointer}.quick button:active{transform:scale(.98)}.quick button[aria-pressed=true]{background:var(--ink);color:#fff}
+html:not(.js) .quick,html:not(.js) .bar,html:not(.js) .pull input,html:not(.js) .read{display:none}
+/* index */
+.list{list-style:none;padding:0;border-top:1.5px solid var(--ink);margin-top:28px}
+.list li{border-bottom:1px solid var(--line)}
+.list .row{display:grid;grid-template-columns:1fr 132px;gap:4px 16px;align-items:center;text-decoration:none;padding:14px 0;min-height:112px}
+.list strong{font:750 var(--s2)/1.15 var(--display);font-stretch:92%;display:block}.list span{color:var(--mute)}
+.list .ph{grid-column:2;grid-row:1/3;width:100%;aspect-ratio:16/10;overflow:hidden;clip-path:inset(0 0 0 71%);transition:clip-path .55s var(--out)}.list .ph img{width:100%;height:auto}
+@media(min-width:900px){.list .row{grid-template-columns:4fr 5fr 300px;padding:18px 0}.list .ph{grid-column:3;grid-row:1}}
+@media(hover:hover){.list .row:hover .ph,.list a:focus-visible .ph{clip-path:inset(0)}}
+@media(hover:none){@supports(animation-timeline:view()){.anim .list .ph{animation:wide linear both;animation-timeline:view();animation-range:cover 18% cover 48%}}}
+@keyframes wide{from{clip-path:inset(0 0 0 71%)}to{clip-path:inset(0)}}
+.offer{display:grid;gap:40px 6%}@media(min-width:900px){.offer{grid-template-columns:5fr 6fr}}
+.offer dl{border-top:1.5px solid var(--ink)}.offer dl div{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.offer dt{font:750 var(--s2)/1.2 var(--display);font-stretch:92%}.offer dd.pr{font-weight:650;font-size:var(--s2);line-height:1.2;white-space:nowrap}.offer dd.tx{grid-column:1/-1;color:var(--mute);max-width:52ch}
+footer{margin-top:clamp(88px,12vw,176px);background:var(--red);color:#fff;padding:56px var(--m) 40px;display:grid;gap:32px}
+footer h2{font-size:var(--s4);max-width:14ch}footer .btn{background:#fff;color:var(--ink);justify-self:start}footer p{max-width:60ch}
+@media(hover:hover){footer .btn:hover{background:var(--ink);color:#fff}}footer :focus-visible{outline-color:#fff}
+.sw{display:flex;flex-wrap:wrap;gap:4px 20px;border-top:1px solid #ffffff80;padding-top:16px}.sw a{min-height:44px;display:flex;align-items:center}
+</style></head><body>
+<a class="skip" href="#darbai">Pereiti prie darbų</a>
+<header><a class="logo" href="#" aria-label="IDENTO, į pradžią"><svg viewBox="0 0 2700 844" aria-hidden="true"><rect width="390" height="844" fill="#d4290f"/><use href="#w"/></svg></a>
+<nav aria-label="Pagrindinis"><a href="#darbai">Darbai</a><a href="#kainos">Kainos</a><a class="k" href="#kontaktai">Kontaktai</a></nav></header>
+<main>
+<section class="hero"><div class="stage">
+ <div class="say"><h1>Kiekvienam verslui&nbsp;– sava svetainė</h1><p>Kuriame svetaines ir elektronines parduotuves įmonėms Lietuvoje. Svetainė – nuo 300 €, parduotuvė – nuo 900 €.</p><div class="act"><a class="btn" href="#kontaktai">Aptarti projektą</a><a class="lnk" href="#darbai">Žiūrėti darbus</a></div></div>
+ <div class="mark" aria-hidden="true"><div class="ibox"><img src="../img/f-azuolas-390.webp" width="488" height="1125" alt="" fetchpriority="high"></div>
+ <div class="dento"><svg viewBox="434 0 2266 844"><g id="w" fill="#131217" fill-rule="evenodd"><path transform="translate(434)" d="M0 0H230Q430 0 430 210V634Q430 844 230 844H0ZM170 160V684H212Q260 684 260 634V210Q260 160 212 160Z"/><path transform="translate(908)" d="M0 0H370V160H170V342H340V502H170V684H370V844H0Z"/><path transform="translate(1322)" d="M0 0H180L290 430V0H450V844H270L160 414V844H0Z"/><path transform="translate(1812)" d="M0 0H414V160H292V844H122V160H0Z"/><path transform="translate(2266)" d="M0 210Q0 0 215 0Q430 0 430 210V634Q430 844 215 844Q0 844 0 634ZM170 210V634Q170 684 215 684Q260 684 260 634V210Q260 160 215 160Q170 160 170 210Z"/></g></svg></div></div>
+ <p class="note" aria-hidden="true">Tas pats puslapis kompiuterio ekrane</p><div class="win" aria-hidden="true" data-p="azuolas"></div><div class="edge" aria-hidden="true">390 px</div>
+</div></section>
+<section id="darbai" aria-label="Darbai">
+<div class="static"><img src="../img/f-azuolas-1440.webp" width="1600" height="1000" loading="lazy" alt="Ąžuolo Baldų svetainė kompiuteryje"><img src="../img/f-azuolas-390.webp" width="488" height="1125" loading="lazy" alt="Ta pati svetainė telefone"></div>
+<div class="cap"><div><h2>Ąžuolo Baldai</h2><p class="kind">Baldų gamintojo svetainė. Demonstracinis projektas</p></div><p>Pirkėjas nori žinoti kainą dar prieš skambindamas. Stalo konfigūratoriuje jis pasirenka medieną, formą ir matmenis, o brėžinys ir pavyzdinė kaina pasikeičia iš karto.</p><a class="lnk" href="https://ehodazas.github.io/azuolo-baldai-v3/">Atidaryti svetainę</a></div>
+<div class="proj"><div class="top"><div><h2>Atokiai</h2><p class="kind">Poilsio namelių svetainė, LT ir EN. Demonstracinis projektas</p></div><p>Pasirinkus datas matyti laisvi nameliai ir visa viešnagės kaina. Patraukite kraštą: pamatysite, kaip tas pats puslapis persitvarko telefonui.</p></div>
+<div class="pull" data-p="atokiai"><div class="fr"><div class="view"><img class="on" src="../img/f-atokiai-1440.webp" width="1600" height="1000" loading="lazy" alt="Atokiai svetainės pradžios puslapis"></div><div class="bar"></div><input type="range" min="390" max="1440" value="1440" step="10" aria-label="Ekrano plotis pikseliais"></div>
+<div class="read"><span class="dev">Kompiuteris</span><output>1440 px</output></div><div class="quick"><button data-w="390">Telefonas</button><button data-w="768">Planšetė</button><button data-w="1440" aria-pressed="true">Kompiuteris</button></div></div></div>
+<div class="proj"><h2>Kiti darbai</h2><ul class="list">
+<li><div class="row"><strong>Kontūras</strong><span>Automobilių priežiūros parduotuvė, „Shopify“. Trys klausimai ir paruoštas rinkinys</span><div class="ph"><img src="../img/kontura-vedlys-d.webp" width="1440" height="900" loading="lazy" alt=""></div></div></li>
+<li><a class="row" href="https://ehodazas.github.io/pulsas-test/"><strong>Pulsas</strong><span>Grupinių treniruočių studija. Tvarkaraštis ir laisvos vietos</span><div class="ph"><img src="../img/pulsas-d.webp" width="1440" height="900" loading="lazy" alt=""></div></a></li>
+<li><a class="row" href="https://ehodazas.github.io/vitra/"><strong>Vitra</strong><span>Langų ir durų gamintojas. Lango konfigūratorius</span><div class="ph"><img src="../img/vitra-d.webp" width="1440" height="900" loading="lazy" alt=""></div></a></li></ul></div>
+</section>
+<section class="proj offer" id="kainos"><h2>Ką kuriame ir kiek tai kainuoja</h2><dl>
+<div><dt>Svetainė</dt><dd class="pr">nuo 300 €</dd><dd class="tx">Individualus dizainas, telefono versija, užklausos forma ir techninis SEO pagrindas.</dd></div>
+<div><dt>Elektroninė parduotuvė</dt><dd class="pr">nuo 900 €</dd><dd class="tx">Katalogas, filtrai, krepšelis ir atsiskaitymas.</dd></div>
+<div><dt>Skaičiuoklė, vedlys, katalogas</dt><dd class="pr">pagal apimtį</dd><dd class="tx">Kainą pasakome prieš darbų pradžią. Kainos preliminarios [DEMO].</dd></div></dl></section>
+</main>
+<footer id="kontaktai"><h2>Papasakokite, ko reikia jūsų verslui</h2><p>Užtenka kelių sakinių: kuo užsiimate ir ką lankytojas svetainėje turėtų padaryti.</p><p>[DEMO: el. paštas ir telefonas bus įrašyti prieš paleidimą]</p><div class="sw"><a href="../">Visi prototipai</a><a href="../b/">B „Savas braižas“</a><a href="../c/">C „Išklotinė“</a></div></footer>
+<script>
+(()=>{const R=document.documentElement;R.classList.add('js');const W=[390,480,620,768,920,1080,1260,1440],$=(s,e=document)=>e.querySelector(s);
+const lerp=(a,b,t)=>a+(b-a)*t,cl=t=>Math.min(1,Math.max(0,t)),io=t=>t<.5?2*t*t:1-2*(1-t)*(1-t);
+const near=v=>W.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a);
+function frames(box,n){const had=$('img',box);W.forEach(w=>{if(had&&w==1440){had.dataset.w=w;return}const i=new Image();i.src=`../img/f-${n}-${w}.webp`;i.alt='';i.dataset.w=w;i.width=w;i.height=900;i.decoding='async';box.append(i)});return Object.fromEntries([...box.children].map(i=>[i.dataset.w,i]))}
+// one frame of the "window": rect inside box, virtual width v. transform + clip-path only
+function paint(box,F,r,v,BW,BH){const k=near(v);for(const w in F){const on=w==k;if(F[w].classList.contains('on')!=on)F[w].classList.toggle('on',on)}
+ F[k].style.transform=`translate(${r.x}px,${r.y}px) scale(${r.w/BW})`;box.style.clipPath=`inset(${r.y}px ${Math.max(0,BW-r.x-r.w)}px ${Math.max(0,BH-r.y-r.h)}px ${r.x}px)`}
+// hero
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){R.classList.add('anim');
+ const hero=$('.hero'),win=$('.win'),F=frames(win,'azuolas'),dento=$('.dento'),edge=$('.edge'),ib=$('.ibox'),say=$('.say'),note=$('.note');let G,q=0;
+ const measure=()=>{dento.style.transform='';const w=win.getBoundingClientRect(),i=ib.getBoundingClientRect();const I={x:i.left-w.left,y:i.top-w.top,w:i.width,h:i.height,v:390};const m=w.width<900;
+  const full={x:0,y:0,w:w.width,h:w.height,v:m?390:1440},land={x:0,y:124,w:w.width,h:w.width*.625,v:1440};
+  G={BW:w.width,BH:w.height,top:w.top,K:m?[I,full,land]:[I,full],len:hero.offsetHeight-innerHeight,m,head:w.top-$('.stage').getBoundingClientRect().top};draw()};
+ const draw=()=>{q=0;const p=cl((scrollY-hero.offsetTop)/G.len/(G.m?.8:.88));const n=G.K.length-1,s=Math.min(n-1,Math.floor(p*n)),t=io(cl(p*n-s)),a=G.K[s],b=G.K[s+1];
+  const r={x:lerp(a.x,b.x,t),y:lerp(a.y,b.y,t),w:lerp(a.w,b.w,t),h:lerp(a.h,b.h,t)},v=lerp(a.v,b.v,t);paint(win,F,r,v,G.BW,G.BH);
+  dento.style.transform=`translateX(${r.x+r.w-G.K[0].x-G.K[0].w}px)`;
+  const past=G.m&&s==1;say.style.visibility=ib.style.visibility=dento.style.visibility=past?'hidden':'';note.style.opacity=past?cl((t-.25)*2):0;const show=p>.03&&p<.995&&!(G.m&&s==0);edge.style.opacity=show?1:0;edge.textContent=Math.round(v/10)*10+' px';edge.style.transform=`translate(${G.m?r.x:Math.min(r.x+r.w,G.BW-90)}px,${G.head+(G.m?r.y-36:r.y)}px)`};
+ const req=()=>{if(!q)q=requestAnimationFrame(draw)};addEventListener('scroll',req,{passive:true});addEventListener('resize',measure);document.fonts.ready.then(measure);measure()}
+// pull
+document.querySelectorAll('.pull').forEach(P=>{const box=$('.view',P),inp=$('input',P),bar=$('.bar',P),out=$('output',P),dev=$('.dev',P);let F=null,anim=0;
+ const load=()=>{if(!F)F=frames(box,P.dataset.p)};new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){load();set();o.disconnect()}},{rootMargin:'600px'}).observe(P);
+ const set=()=>{if(!F)return;const v=+inp.value,b=box.getBoundingClientRect(),t=(v-390)/1050,w=b.width*lerp(.2888,1,t);paint(box,F,{x:0,y:0,w,h:b.height},v,b.width,b.height);bar.style.transform=`translateX(${w}px)`;out.textContent=v+' px';dev.textContent=v<600?'Telefonas':v<1000?'Planšetė':'Kompiuteris';P.querySelectorAll('button').forEach(k=>k.setAttribute('aria-pressed',k.dataset.w==v))};
+ inp.addEventListener('input',()=>{cancelAnimationFrame(anim);set()});addEventListener('resize',set);
+ P.querySelectorAll('button').forEach(k=>k.onclick=()=>{load();const a=+inp.value,z=+k.dataset.w,t0=performance.now();cancelAnimationFrame(anim);if(!R.classList.contains('anim')){inp.value=z;return set()}
+  const go=n=>{const t=cl((n-t0)/480);inp.value=lerp(a,z,1-Math.pow(1-t,4));if(t==1)inp.value=z;set();if(t<1)anim=requestAnimationFrame(go)};anim=requestAnimationFrame(go)})})})();
+</script></body></html>

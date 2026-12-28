@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="lt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C „Išklotinė“ – IDENTO STUDIO prototipas</title><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23135446'/%3E%3Cpath d='M20 6h20v22L20 36z' fill='%23f6d34a'/%3E%3Cpath d='M26 40l20-8v26H26z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--mat:#135446;--mat2:#0e4338;--l:#ffffff1c;--ink:#10251f;--on:#f3f7f3;--soft:#c9dcd3;--y:#f6d34a;--m:16px;--head:64px;--d:"Big Shoulders",sans-serif;--t:"Rethink Sans",sans-serif;
+--s0:1.0625rem;--s1:1.1875rem;--s2:clamp(1.6rem,1.3rem + 1vw,2.1rem);--s3:clamp(2.75rem,1.8rem + 3.6vw,5rem);--s4:clamp(3.5rem,min(9.4vw,15svh),8.75rem);--out:cubic-bezier(.23,1,.32,1)}
+@media(min-width:900px){:root{--m:32px;--head:72px}}
+*{box-sizing:border-box;margin:0}html{background:var(--mat);scroll-padding-top:var(--head)}
+body{font:400 var(--s0)/1.55 var(--t);color:var(--on);overflow-x:clip;background:var(--mat);background-image:linear-gradient(var(--l) 1px,transparent 1px),linear-gradient(90deg,var(--l) 1px,transparent 1px);background-size:60px 60px;background-position:calc(50% - .5px) 0}
+a{color:inherit;text-underline-offset:.22em}img{display:block}:focus-visible{outline:3px solid var(--y);outline-offset:3px}::selection{background:var(--y);color:var(--ink)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:99;background:#fff;color:#000;padding:12px}
+header{position:sticky;top:0;z-index:30;height:var(--head);display:flex;align-items:center;justify-content:space-between;padding:0 var(--m);background:var(--mat)}
+/* logo: letters cut across, lower half shifted */
+.logo{position:relative;display:inline-block;font:900 2.375rem/1.15 var(--d);letter-spacing:.005em;text-decoration:none;min-height:44px}
+.logo span{display:block}.logo span:first-child{clip-path:polygon(0 0,100% 0,100% 44%,0 62%)}.logo span:last-child{position:absolute;inset:0;transform:translate(5px,2px);color:var(--y);clip-path:polygon(0 64%,100% 46%,100% 100%,0 100%)}
+nav{display:flex;gap:26px}nav a{min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:none;border-bottom:3px solid transparent;border-top:3px solid transparent;transition:border-color .16s}@media(hover:hover){nav a:hover{border-bottom-color:var(--y)}}
+@media(max-width:560px){nav a:not(.k){display:none}}
+h1,h2,h3{font-family:var(--d);font-weight:850;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;background:var(--y);color:var(--ink);font-weight:750;text-decoration:none;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);transition:background .16s,transform .14s var(--out)}.btn:active{transform:scale(.98)}@media(hover:hover){.btn:hover{background:#fff}}
+.btn:focus-visible{outline-offset:-5px;outline-color:var(--ink)}
+.lnk{display:inline-flex;align-items:center;min-height:52px;font-weight:650}
+.asm{position:relative;margin-top:calc(var(--head)*-1)}.anim .asm{height:300svh}.st{position:relative;height:100svh;min-height:640px;overflow:clip}.anim .st{position:sticky;top:0}
+.say{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:var(--head) var(--m) 0;z-index:3;pointer-events:none}.say>*{pointer-events:auto}
+.say h1{font-size:var(--s4);max-width:11ch;line-height:1}.say p{max-width:42ch;margin-top:18px;font-size:var(--s1)}.act{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;margin-top:20px}
+.pc{position:absolute;left:0;top:0;background-repeat:no-repeat;will-change:transform;z-index:2}
+.pc::after{content:"";position:absolute;inset:0;box-shadow:0 10px 26px #06251d73;opacity:var(--sh,1)}
+.done{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-weight:650;opacity:0;z-index:4}
+html:not(.anim) .st{height:auto;min-height:0}html:not(.anim) .say{position:static;padding:calc(var(--head) + 72px) var(--m) 56px}html:not(.anim) .pc,html:not(.anim) .done{display:none}
+.stat{display:none}html:not(.anim) .stat{display:block;width:min(1080px,100% - 32px);height:auto;margin:auto}
+.pj{padding:clamp(56px,7vw,104px) var(--m);display:grid;gap:16px 5%}
+@media(min-width:900px){.pj{grid-template-columns:5fr 6fr;align-items:start}}.pj h2{font-size:var(--s3)}.k{color:var(--soft)}
+.parts{list-style:none;padding:0;display:grid;gap:36px;margin:0 var(--m)}
+.parts li{display:grid;gap:14px;align-content:start}.parts h3{font-size:var(--s2)}.parts p{color:var(--soft);max-width:38ch;margin-top:4px}
+.crop{overflow:hidden;background-repeat:no-repeat;box-shadow:0 10px 26px #06251d73;width:100%}
+@media(min-width:900px){.parts{grid-template-columns:repeat(12,1fr);gap:24px}.parts li:nth-child(1){grid-column:1/8}.parts li:nth-child(2){grid-column:8/-1;margin-top:120px}}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.parts .crop,.shop .sc{animation:lay linear both;animation-timeline:view();animation-range:entry 0% cover 38%}.parts li:nth-child(1){--r:-7deg;--x:-9%}.parts li:nth-child(2){--r:8deg;--x:10%}@keyframes lay{from{transform:translate(var(--x,0),50px) rotate(var(--r,0))}}}}
+.shop{display:grid;gap:24px;padding:0 var(--m)}.shop img{width:100%;height:auto}.shop .a{--r:-3deg;--x:-6%}.shop .b{--r:9deg;--x:20%;width:52%;justify-self:end;margin-top:-22%}
+@media(min-width:900px){.shop{grid-template-columns:repeat(12,1fr);align-items:end}.shop .a{grid-column:2/10}.shop .b{grid-column:10/12;width:auto;margin:0}}
+.sheet{background:var(--on);color:var(--ink);margin:clamp(80px,10vw,150px) var(--m) 0;padding:clamp(28px,5vw,72px);clip-path:polygon(0 0,calc(100% - 44px) 0,100% 44px,100% 100%,0 100%);display:grid;gap:32px 5%}
+@media(min-width:900px){.sheet{grid-template-columns:4fr 7fr}}.sheet h2{font-size:var(--s3)}.sheet table{border-collapse:collapse;width:100%}.sheet td,.sheet th{text-align:left;vertical-align:top;padding:18px 0;border-top:2px dashed #10251f4d}.sheet th{font:850 var(--s2)/1.15 var(--d);padding-right:20px}.sheet th span{display:block;font:400 1rem/1.5 var(--t);max-width:40ch;margin-top:4px}.sheet td{font:850 var(--s2)/1.15 var(--d);white-space:nowrap;text-align:right}
+footer{padding:clamp(80px,10vw,150px) var(--m) 32px;display:grid;justify-items:center;text-align:center;gap:20px}footer h2{font-size:var(--s4);max-width:13ch;line-height:1}
+.sw{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin-top:40px}.sw a{min-height:44px;display:flex;align-items:center}
+#darbai{overflow-x:clip}
+@media(max-width:899px){.say{padding-top:calc(var(--head) + 16px)}}</style></head><body>
+<a class="skip" href="#darbai">Pereiti prie darbų</a>
+<header><a class="logo" href="#" aria-label="IDENTO, į pradžią"><span aria-hidden="true">IDENTO</span><span aria-hidden="true">IDENTO</span></a><nav aria-label="Pagrindinis"><a href="#darbai">Darbai</a><a href="#kainos">Kainos</a><a class="k" style="color:inherit" href="#kontaktai">Kontaktai</a></nav></header>
+<main>
+<section class="asm"><div class="st"><div class="say"><h1>Kiekvienam verslui&nbsp;– sava svetainė</h1><p>Kuriame svetaines ir elektronines parduotuves įmonėms Lietuvoje. Svetainė – nuo 300 €, parduotuvė – nuo 900 €.</p><div class="act"><a class="btn" href="#kontaktai">Aptarti projektą</a><a class="lnk" href="#darbai">Žiūrėti darbus</a></div></div>
+<div class="pcs" aria-hidden="true"></div><p class="done" aria-hidden="true">Ąžuolo Baldai, baldų gamintojo svetainė</p></div><img class="stat" src="../img/f-azuolas-1440.webp" width="1600" height="1000" loading="lazy" alt="Ąžuolo Baldų svetainės pradžios puslapis"></section>
+<section id="darbai"><div class="pj"><div><h2>Ąžuolo Baldai</h2><p class="k">Baldų gamintojo svetainė. Demonstracinis projektas</p></div><div><p>Pirkėjas nori žinoti kainą dar prieš skambindamas. Todėl svarbiausia šios svetainės dalis – stalo konfigūratorius: pasirinkus matmenis ir medieną iš karto keičiasi brėžinys ir pavyzdinė kaina.</p><a class="lnk" href="https://ehodazas.github.io/azuolo-baldai-v3/">Atidaryti svetainę</a></div></div>
+<ul class="parts"><li><div class="crop" role="img" aria-label="Stalo brėžinys su matmenimis ir kaina" style="background-image:url(../img/stalas-d.webp);--b:49,205,737,617"></div><div><h3>Brėžinys su kaina</h3><p>Nubraižytas masteliu: ilgesnis stalas ir čia bus ilgesnis.</p></div></li><li><div class="crop" role="img" aria-label="Medienos ir formos pasirinkimas" style="background-image:url(../img/stalas-d.webp);--b:820,205,600,490"></div><div><h3>Pasirinkimai</h3><p>Mediena, stalviršio forma ir matmenys vienoje vietoje.</p></div></li></ul>
+<div class="pj" style="margin-top:clamp(40px,6vw,90px)"><div><h2>Kontūras</h2><p class="k">Automobilių priežiūros parduotuvė, „Shopify“. Demonstracinis projektas</p></div><p>Ne kiekvienas žino, kokios priemonės reikia. Vedlys užduoda tris klausimus ir parodo paruoštą rinkinį su kaina.</p></div>
+<div class="shop"><div class="sc a"><img src="../img/kontura-rinkinys-d.webp" width="1440" height="900" loading="lazy" alt="Kontūro vedlio pasiūlytas rinkinys kompiuteryje"></div><div class="sc b"><img src="../img/kontura-vedlys-m.webp" width="390" height="844" loading="lazy" alt="Vedlio pirmas klausimas telefone"></div></div></section>
+<section class="sheet" id="kainos"><h2>Ką kuriame ir kiek tai kainuoja</h2><table><tr><th scope="row">Svetainė<span>Individualus dizainas, telefono versija, užklausos forma ir techninis SEO pagrindas.</span></th><td>nuo 300 €</td></tr><tr><th scope="row">Elektroninė parduotuvė<span>Katalogas, filtrai, krepšelis ir atsiskaitymas.</span></th><td>nuo 900 €</td></tr><tr><th scope="row">Skaičiuoklė, vedlys<span>Kainą pasakome prieš darbų pradžią. Kainos preliminarios [DEMO].</span></th><td>pagal apimtį</td></tr></table></section>
+</main>
+<footer id="kontaktai"><h2>Papasakokite, ko reikia jūsų verslui</h2><p>Užtenka kelių sakinių: kuo užsiimate ir ką lankytojas svetainėje turėtų padaryti.</p><p>[DEMO: el. paštas ir telefonas bus įrašyti prieš paleidimą]</p><div class="sw"><a href="../">Visi prototipai</a><a href="../a/">A „Plotis“</a><a href="../b/">B „Savas braižas“</a></div></footer>
+<script>
+(()=>{const $=s=>document.querySelector(s),cl=t=>Math.min(1,Math.max(0,t)),ease=t=>1-Math.pow(1-t,3);
+// crops: background maths from source coordinates (1440x900)
+const crop=(e,[x,y,w,h],W)=>{e.style.aspectRatio=w+'/'+h;e.style.backgroundSize=W/w*100+'% auto';e.style.backgroundPosition=(x/(W-w)*100||0)+'% '+(y/((e.dataset.H||900)-h)*100||0)+'%'};
+document.querySelectorAll('.crop').forEach(e=>crop(e,getComputedStyle(e).getPropertyValue('--b').split(',').map(Number),1440));
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.documentElement.classList.add('anim');
+// real pieces of the finished page: [x,y,w,h, start x%, start y%, rotation, start scale, order]
+const D={W:1440,H:900,img:'../img/f-azuolas-1440.webp',p:[[0,0,470,76, 3,15,-5,.72,.1],[470,0,700,76, 58,11,3,.62,.16],[1170,0,270,76, 84,25,-7,.9,.22],[0,76,720,540, -5,58,7,.42,0],[0,616,720,213, 3,90,-4,.46,.12],[720,76,372,753, 78,45,-6,.38,.04],[1092,76,348,753, 88,80,9,.36,.08],[0,829,720,71, 40,95,2,.6,.2],[720,829,720,71, -9,33,-11,.5,.24]]};
+const M={W:390,H:900,img:'../img/f-azuolas-390.webp',p:[[0,0,390,76, 34,11,-4,.8,.1],[0,76,195,304, -6,97,-9,.72,0],[195,76,195,304, 60,95,8,.72,.05],[0,380,390,140, -12,21,-6,.6,.12],[0,520,390,180, 52,23,5,.55,.16],[0,700,390,200, 14,104,3,.62,.2]]};
+const asm=$('.asm'),st=$('.st'),say=$('.say'),done=$('.done'),box=$('.pcs');let S,E=[],q=0,G;
+const build=()=>{const n=innerWidth<900?M:D;if(n!==S){S=n;box.textContent='';E=n.p.map(p=>{const e=document.createElement('div');e.className='pc';e.style.backgroundImage=`url(${n.img})`;box.append(e);return e})}
+ const vw=st.clientWidth,vh=st.clientHeight,top=72,fw=Math.min(vw*(n===M?.84:.8),(vh-top-76)*n.W/n.H),k=fw/n.W;G={vw,vh,k,fx:(vw-fw)/2,fy:top+(vh-top-60-n.H*k)/2,len:asm.offsetHeight-innerHeight};
+ E.forEach((e,i)=>{const[x,y,w,h]=n.p[i];e.style.width=w*k+.6+'px';e.style.height=h*k+.6+'px';e.style.backgroundSize=`${fw}px auto`;e.style.backgroundPosition=`${-x*k}px ${-y*k}px`});draw()};
+const draw=()=>{q=0;const p=cl(scrollY/G.len/.86);
+ E.forEach((e,i)=>{const[x,y,w,h,sx,sy,r,s,o]=S.p[i],t=ease(cl((p-.1-o)/.62));const X=G.fx+x*G.k,Y=G.fy+y*G.k,b=S===M?1:G.vw/1440*1.18;const s0=s*b*(S===M?1:1.25)*Math.min(1,.8/G.k*(S===M?G.k/.8:1)),x0=sx/100*G.vw,y0=sy/100*G.vh-h*G.k*s0*.5;
+  e.style.transform=`translate(${x0+(X-x0)*t}px,${y0+(Y-y0)*t}px) rotate(${r*(1-t)}deg) scale(${s0+(1-s0)*t})`;e.style.transformOrigin='0 0';e.style.setProperty('--sh',1-t)});
+ const f=cl(p/.3);say.style.opacity=1-f;say.style.transform=`translateY(${-f*60}px)`;say.style.visibility=f==1?'hidden':'';done.style.opacity=cl((p-.93)/.07)};
+addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(draw)},{passive:true});addEventListener('resize',build);build()})();
+</script></body></html>

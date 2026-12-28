@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="lt" data-id="idento"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B „Savas braižas“ – IDENTO STUDIO prototipas</title><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23191b22'/%3E%3Crect x='27' y='26' width='10' height='24' fill='%23fff'/%3E%3Crect x='27' y='12' width='10' height='10' fill='%23f5b597'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--bg:#eef0f3;--ink:#191b22;--mute:#555966;--m:18px;--head:64px;--text:"Familjen Grotesk",sans-serif;--g:var(--bg);--f:var(--ink);--dot:#c23b22;
+--s0:1.0625rem;--s1:1.1875rem;--s2:clamp(1.375rem,1.1rem + 1vw,1.75rem);--s3:clamp(2.25rem,1.6rem + 2.4vw,3.5rem);--name:min(8.7vw,calc((100svh - 124px)/5/1.17));--big:clamp(3.5rem,11vw,11rem);--out:cubic-bezier(.23,1,.32,1)}
+@media(min-width:900px){:root{--m:40px;--head:76px}}
+*{box-sizing:border-box;margin:0}html{scroll-padding-top:0;background:var(--bg)}
+body{font:400 var(--s0)/1.55 var(--text);color:var(--ink);background:var(--bg);overflow-x:clip}
+a{color:inherit;text-underline-offset:.22em}img{display:block;width:100%;height:auto}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:99;background:#fff;color:#000;padding:12px}
+/* each client's own voice */
+.az{--g:#4a1d24;--f:#f4efe9;--dot:#f4efe9;--ff:"Mona Sans";--fw:500;--fs:112%;--ls:-.035em}
+.ko{--g:#17191c;--f:#f1f2f4;--dot:#5b7cff;--ff:"Mona Sans";--fw:800;--fs:125%;--ls:-.03em}
+.at{--g:#e5e8e6;--f:#263e49;--dot:#a8651a;--ff:"Spectral";--fw:300;--fs:100%;--ls:-.03em}
+.pu{--g:#12323a;--f:#eef2ef;--dot:#f5b597;--ff:"Bricolage Grotesque";--fw:700;--fs:100%;--ls:-.05em}
+.vi{--g:#f6f6f3;--f:#23272b;--dot:#2b6a5c;--ff:"Hedvig Letters Serif";--fw:400;--fs:100%;--ls:-.03em}
+.v{font-family:var(--ff),serif;font-weight:var(--fw);font-stretch:var(--fs);letter-spacing:var(--ls);line-height:1.12}
+header{position:fixed;inset:0 0 auto;z-index:20;height:var(--head);display:flex;align-items:center;justify-content:space-between;padding:0 var(--m);color:var(--hf,var(--ink));background:var(--hb,var(--bg));transition:color .25s,background .25s}
+.logo{position:relative;display:inline-flex;align-items:center;min-height:44px;font-size:1.75rem;text-decoration:none;line-height:1}
+.logo span{grid-area:1/1;opacity:0;transition:opacity .22s}.logo b{display:grid;font-weight:inherit}
+.logo .i0{font:700 1em/1 var(--text);letter-spacing:-.02em}
+[data-id=idento] .i0,[data-id=az] .i1,[data-id=ko] .i2,[data-id=at] .i3,[data-id=pu] .i4{opacity:1}
+nav{display:flex;gap:28px}nav a{min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline transparent;text-decoration-thickness:2px;transition:text-decoration-color .16s}@media(hover:hover){nav a:hover{text-decoration-color:currentColor}}
+@media(max-width:560px){nav a:not(.k){display:none}}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:26px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;transition:transform .14s var(--out),background .16s}.btn:active{transform:scale(.98)}@media(hover:hover){.btn:hover{background:#3a3e4c}}
+.lnk{display:inline-flex;align-items:center;min-height:52px;font-weight:700}
+/* index as hero */
+.hero{min-height:100svh;padding:calc(var(--head) + 12px) var(--m) 28px;display:grid;gap:24px;align-content:space-between;transition:background .35s,color .35s;background:var(--hg,var(--bg));color:var(--hc,var(--ink))}
+.hero h1{font:650 clamp(1.95rem,1.4rem + 1.7vw,3.1rem)/1.12 var(--text);letter-spacing:-.025em;max-width:13ch;text-wrap:balance}.hero p{margin-top:14px;max-width:34ch;font-size:var(--s1)}
+.act{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:20px}
+.hero .btn{background:var(--hc,var(--ink));color:var(--hg,#fff)}
+.index{list-style:none;padding:0}.index a{display:block;text-decoration:none;font-size:var(--name);color:var(--c);transition:opacity .2s,color .3s}
+.index small{display:none;font:500 1rem/1.4 var(--text);letter-spacing:0}
+@media(min-width:900px){.hero{grid-template-columns:4fr 8fr;gap:0 3%;align-content:stretch;align-items:end;padding-bottom:40px}.hero .say{align-self:start;padding-top:44px}.index a{display:grid;grid-template-columns:1fr;line-height:1.16}}
+@media(max-width:899px){.index a{font-size:clamp(2.75rem,min(13.2vw,7.4svh),4.4rem)}}
+@media(hover:hover){.index:has(a:hover) a:not(:hover){opacity:.38;color:currentColor}.index a:hover{color:currentColor}}
+/* spreads */
+.sp{position:relative;background:var(--g);color:var(--f);padding:calc(var(--head) + 28px) var(--m) clamp(64px,8vw,120px);overflow:clip}
+.sp h2{font-size:var(--big);margin-left:-.04em}
+.tx{display:grid;gap:10px;max-width:46ch;font-size:var(--s1)}.tx .k{font-weight:700}
+.shot{position:relative;overflow:clip}
+.sp .lnk{min-height:44px}
+@media(min-width:900px){
+ .az .g{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px}.az h2{grid-column:1/-1}.az .shot{grid-column:4/-1;margin-right:calc(var(--m)*-1);margin-top:-1.2vw}.az .tx{grid-column:1/4;align-self:end}.az .ph{display:none}
+ .ko .g{display:grid;grid-template-columns:repeat(12,1fr);gap:28px 24px}.ko h2{grid-column:1/-1;order:0}.ko .shot{grid-column:1/9}.ko .side{grid-column:9/-1;display:flex;flex-direction:column;justify-content:space-between;gap:32px}.ko .ph{width:58%}
+ .at .g{display:grid;grid-template-columns:repeat(12,1fr);gap:36px 24px}.at .shot{grid-column:1/-1;margin:0 calc(var(--m)*-1)}.at h2{grid-column:2/9}.at .tx{grid-column:9/-1;align-self:end}
+ .pu .g{display:grid;grid-template-columns:repeat(12,1fr);gap:28px 24px}.pu .shot{grid-column:3/-1}.pu h2{grid-column:3/9;margin-top:0}.pu .tx{grid-column:9/-1}}
+@media(max-width:899px){.sp .g{display:grid;gap:22px}.ko .side{display:grid;gap:22px}.shot{margin:0 calc(var(--m)*-1)}}
+.ph{border-radius:20px;overflow:hidden;max-width:230px}
+.pu .cols{display:grid;grid-template-columns:3fr 1.2fr 1.2fr 4.6fr;gap:0;aspect-ratio:16/10}.pu .cols i{display:block;background:url(../img/pulsas-d.webp) 0 0/1000% auto no-repeat}
+.pu .cols i:nth-child(1){background-size:333.33% auto}.pu .cols i:nth-child(2){background-size:833.33% auto;background-position:34.09% 0}.pu .cols i:nth-child(3){background-size:833.33% auto;background-position:47.73% 0}.pu .cols i:nth-child(4){background-size:217.39% auto;background-position:100% 0}
+.front,.dim,.fog{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .hero{animation:none}
+ @supports(animation-timeline:view()){
+ .sp{animation:open linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
+ @keyframes open{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+ .front{display:block;position:absolute;inset:0;background:#5b2630;animation:slide linear both;animation-timeline:view();animation-range:cover 26% cover 56%}
+ .front::after{content:"";position:absolute;right:18px;top:42%;width:6px;height:16%;background:#2b0f13}
+ @keyframes slide{to{transform:translateX(-101%)}}
+ .dim{display:block;position:absolute;inset:0;background:#17191c;opacity:1;animation:lamp linear both;animation-timeline:view();animation-range:cover 22% cover 54%}
+ .dim::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:#5b7cff}
+ @keyframes lamp{to{transform:translateX(101%)}}
+ .fog{display:block;position:absolute;inset:-30% 0;background:linear-gradient(#e5e8e600,#e5e8e6 30%,#e5e8e6 75%,#e5e8e600);animation:lift linear both;animation-timeline:view();animation-range:cover 24% cover 58%}
+ @keyframes lift{from{transform:translateY(0)}to{transform:translateY(-105%)}}
+ .cols i{animation:beat linear both;animation-timeline:--pu;animation-range:cover 14% cover var(--e)}.cols{view-timeline:--pu}
+ .cols i:nth-child(1){--y:26%;--e:44%}.cols i:nth-child(2){--y:-46%;--e:50%}.cols i:nth-child(3){--y:62%;--e:47%}.cols i:nth-child(4){--y:-18%;--e:42%}
+ @keyframes beat{from{transform:translateY(var(--y))}}
+ }}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.offer{padding:clamp(88px,11vw,160px) var(--m);display:grid;gap:36px 5%}.offer h2,.end h2{font:650 var(--s3)/1.12 var(--text);letter-spacing:-.03em;text-wrap:balance}
+.two{display:grid;gap:36px 5%}.two h3{font:650 var(--s2)/1.2 var(--text)}.two .p{font:300 clamp(3.5rem,8vw,7.5rem)/1.12 "Spectral",serif;letter-spacing:-.04em;white-space:nowrap}.two div:nth-child(2) .p{font:700 clamp(3.5rem,8vw,7.5rem)/1.12 "Bricolage Grotesque";letter-spacing:-.05em}
+@media(min-width:900px){.two{grid-template-columns:1fr 1fr}}.offer p{max-width:46ch}
+.end{background:var(--ink);color:#fff;padding:clamp(72px,9vw,128px) var(--m) 32px;display:grid;gap:22px}.end h2{max-width:15ch;font-size:clamp(2.5rem,1.6rem + 4vw,5rem)}
+.sw{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:40px}.sw a{min-height:44px;display:flex;align-items:center}
+</style></head><body>
+<a class="skip" href="#darbai">Pereiti prie darbų</a>
+<header><a class="logo" href="#" aria-label="IDENTO, į pradžią"><b aria-hidden="true"><span class="i0">Idento</span><span class="v az i1" style="color:inherit">Idento</span><span class="v ko i2">Idento</span><span class="v at i3">Idento</span><span class="v pu i4">Idento</span></b></a>
+<nav aria-label="Pagrindinis"><a href="#darbai">Darbai</a><a href="#kainos">Kainos</a><a class="k" href="#kontaktai">Kontaktai</a></nav></header>
+<main>
+<section class="hero"><div class="say"><h1>Kiekvienam verslui&nbsp;– sava svetainė</h1><p>Kuriame svetaines ir elektronines parduotuves įmonėms Lietuvoje. Svetainė – nuo 300 €, parduotuvė – nuo 900 €.</p><div class="act"><a class="btn" href="#kontaktai">Aptarti projektą</a><a class="lnk" href="#darbai">Žiūrėti darbus</a></div></div>
+<ul class="index" aria-label="Atrinkti darbai"><li><a class="v az" style="--c:#7a2734" href="#darbai">Ąžuolo Baldai</a></li><li><a class="v ko" style="--c:#2449d8" href="#konturas">Kontūras</a></li><li><a class="v at" style="--c:#263e49" href="#atokiai">Atokiai</a></li><li><a class="v pu" style="--c:#a2431c" href="#pulsas">Pulsas</a></li><li><a class="v vi" style="--c:#2b6a5c" href="https://ehodazas.github.io/vitra/">Vitra</a></li></ul></section>
+<section class="sp az" id="darbai" data-n="az"><div class="g"><h2 class="v">Ąžuolo Baldai</h2><div class="shot"><img src="../img/f-azuolas-1440.webp" width="1600" height="1000" loading="lazy" alt="Ąžuolo Baldų svetainės pradžios puslapis"><div class="front"></div></div><div class="tx"><p class="k">Baldų gamintojo svetainė. Demonstracinis projektas</p><p>Pirkėjas nori žinoti kainą dar prieš skambindamas. Stalo konfigūratoriuje pasirinkus matmenis ir medieną iš karto keičiasi brėžinys ir pavyzdinė kaina.</p><a class="lnk" href="https://ehodazas.github.io/azuolo-baldai-v3/">Atidaryti svetainę</a></div></div></section>
+<section class="sp ko" id="konturas" data-n="ko"><div class="g"><h2 class="v">KONTŪRAS</h2><div class="shot"><img src="../img/kontura-vedlys-d.webp" width="1440" height="900" loading="lazy" alt="Kontūro parduotuvės vedlys: ką norite prižiūrėti"><div class="dim"></div></div><div class="side"><div class="tx"><p class="k">Automobilių priežiūros parduotuvė, „Shopify“. Demonstracinis projektas</p><p>Ne kiekvienas žino, kokios priemonės reikia. Vedlys užduoda tris klausimus ir parodo paruoštą rinkinį su kaina.</p></div><div class="ph"><img src="../img/kontura-rinkinys-m.webp" width="390" height="844" loading="lazy" alt="Rinkinio pasiūlymas telefone"></div></div></div></section>
+<section class="sp at" id="atokiai" data-n="at"><div class="g"><div class="shot"><img src="../img/f-atokiai-1440.webp" width="1600" height="1000" loading="lazy" alt="Atokiai svetainės pradžios puslapis"><div class="fog"></div></div><h2 class="v">Atokiai</h2><div class="tx"><p class="k">Poilsio namelių svetainė, LT ir EN. Demonstracinis projektas</p><p>Pasirinkus datas matyti laisvi nameliai ir visa viešnagės kaina.</p><a class="lnk" href="https://ehodazas.github.io/atokiai/">Atidaryti svetainę</a></div></div></section>
+<section class="sp pu" id="pulsas" data-n="pu"><div class="g"><div class="shot"><div class="cols" role="img" aria-label="Pulso svetainės pradžios puslapis"><i></i><i></i><i></i><i></i></div></div><h2 class="v">Pulsas</h2><div class="tx"><p class="k">Grupinių treniruočių studija. Demonstracinis projektas</p><p>Pirmame ekrane – artimiausia treniruotė su laisva vieta ir registracija.</p><a class="lnk" href="https://ehodazas.github.io/pulsas-test/">Atidaryti svetainę</a></div></div></section>
+<section class="offer" id="kainos" data-n="idento"><h2>Ką kuriame ir kiek tai kainuoja</h2><div class="two"><div><h3>Svetainė</h3><p class="p">nuo 300 €</p><p>Individualus dizainas, telefono versija, užklausos forma ir techninis SEO pagrindas.</p></div><div><h3>Elektroninė parduotuvė</h3><p class="p">nuo 900 €</p><p>Katalogas, filtrai, krepšelis ir atsiskaitymas.</p></div></div><p>Skaičiuoklės, vedliai ir katalogai įkainojami pagal apimtį. Kainą pasakome prieš darbų pradžią. Kainos preliminarios [DEMO].</p></section>
+</main>
+<footer class="end" id="kontaktai" data-n="idento" data-dark><h2>Papasakokite, ko reikia jūsų verslui</h2><p>Užtenka kelių sakinių: kuo užsiimate ir ką lankytojas svetainėje turėtų padaryti.</p><p>[DEMO: el. paštas ir telefonas bus įrašyti prieš paleidimą]</p><div class="sw"><a href="../">Visi prototipai</a><a href="../a/">A „Plotis“</a><a href="../c/">C „Išklotinė“</a></div></footer>
+<script>
+(()=>{const R=document.documentElement,H=document.querySelector('.hero'),S=[...document.querySelectorAll('[data-n]')];let q=0;
+// studio wordmark takes the typeface of the project under the header
+const run=()=>{q=0;let n='idento',c='',g='';for(const s of S){const r=s.getBoundingClientRect();if(r.top<=40&&r.bottom>40){n=s.dataset.n;c=s.hasAttribute('data-dark')?'#fff':s.classList.contains('sp')?getComputedStyle(s).getPropertyValue('--f'):'';g=s.hasAttribute('data-dark')?'#191b22':s.classList.contains('sp')?getComputedStyle(s).getPropertyValue('--g'):''}}
+ if(n=='idento'&&scrollY<innerHeight*.9)return hov();R.dataset.id=n;R.style.setProperty('--hf',c||'#191b22');R.style.setProperty('--hb',g||'#eef0f3')};
+let cur=null;const hov=()=>{const a=cur;const k=a?[...a.classList].find(x=>x!='v'):'idento';R.dataset.id=k=='vi'?'idento':k;if(a){const s=getComputedStyle(a),g=s.getPropertyValue('--g'),f=s.getPropertyValue('--f');H.style.setProperty('--hg',g);H.style.setProperty('--hc',f);R.style.setProperty('--hf',f);R.style.setProperty('--hb',g)}else{R.style.setProperty('--hb','#eef0f3');H.style.removeProperty('--hg');H.style.removeProperty('--hc');R.style.setProperty('--hf','#191b22')}};
+if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.index a').forEach(a=>{a.onmouseenter=()=>{cur=a;hov()};a.onmouseleave=()=>{cur=null;hov()}});
+addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(run)},{passive:true});run()})();
+</script></body></html>
