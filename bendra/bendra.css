@@ -1,0 +1,19 @@
+/* Elgsena ir prieinamumas, be krypties stiliaus */
+*{box-sizing:border-box;margin:0}img,picture{display:block;max-width:100%}img{height:auto}
+body{overflow-x:clip;-webkit-font-smoothing:antialiased}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;color:#111;padding:12px 16px}
+:root{--out:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.77,0,.175,1)}
+fieldset{border:0;padding:0;min-width:0}legend{padding:0}textarea,.f input{display:block;width:100%;font-size:max(1rem,16px);border-radius:0}textarea{resize:vertical}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}.opts{position:relative}.err:empty,.status:empty{display:none}
+html:not(.js) .js-only{display:none!important}
+.pz{border:0;padding:0;margin:auto;width:min(1240px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
+.pz-top{display:flex;justify-content:space-between;align-items:start;gap:16px}.pz-x{min-height:44px;white-space:nowrap}.pz-top{position:sticky;top:0;z-index:2;background:inherit}.pz-in{background:inherit}nav .lang{min-width:44px;justify-content:center}@media(min-width:900px){h1 .nb{white-space:nowrap}}.pz h2:focus{outline:none}
+.pz-v{display:grid;gap:12px}.pz-v img{width:100%;height:auto}.pz-n{display:flex;gap:8px}.pz-n button,.pz-sw button{min-width:44px;min-height:44px}.pz-n svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;display:block;margin:auto}
+@media(min-width:760px){.pz-v{grid-template-columns:minmax(0,1.6fr) minmax(0,.4621fr);width:min(100%,max(640px,calc((100dvh - 330px)*2.0621 + 12px)));margin-inline:auto}.pz .pz-sw{display:none}}
+@media(max-width:759px){.pz-v img{grid-area:1/1;transition:opacity .22s}.pz-v[data-v=d] .pz-m,.pz-v[data-v=m] .pz-d{opacity:0;visibility:hidden;height:0}.pz-v .pz-m{width:min(68%,calc((100dvh - 400px)*.4621));min-width:150px;justify-self:center}.pz-v[data-v=m] .pz-d{position:absolute}}
+.pz::backdrop{background:var(--veil,#0009)}
+body:has(dialog[open]){overflow:hidden}
+@media(prefers-reduced-motion:no-preference){.pz,.pz::backdrop{transition:opacity .2s,transform .28s var(--out),overlay .2s allow-discrete,display .2s allow-discrete;opacity:0}.pz{transform:translateY(12px) scale(.985)}.pz[open],.pz[open]::backdrop{opacity:1;transform:none}@starting-style{.pz[open]{opacity:0;transform:translateY(12px) scale(.985)}.pz[open]::backdrop{opacity:0}}.pz.vt{transition:none}
+::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.77,0,.175,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{transition-duration:.01ms!important;animation:none!important;scroll-behavior:auto!important}}
