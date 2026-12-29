@@ -351,6 +351,9 @@
 ### Patikros
 - Starterio `gate`: **PASS** – 364 testai praėjo, 0 krito, 30 praleisti (skirti kitam įrenginiui). `gate:final` – 6 etapas.
 - WebKit („Safari“ variklis, „Windows“): 72 testai. Pirmą kartą praėjo 68; 4 kritimai buvo testų, ne svetainės, klaidos (per greitas slinkimas, mažesnis ekranas, neperimama įrašo užklausa) – testai pataisyti ir praėjo. Įrašas WebKit groja.
+- „Lighthouse“ telefonui, vieša versija, 3 matavimų mediana: Kontūras **95** (80, 99, 95), Ąžuolo Baldai **97** (99, 97, 85), Atokiai **95** (95, 92, 96). Prieinamumas 100, CLS 0, LCP 1,5–2,0 s, 301–407 KB. SEO 58 dėl tyčinio `noindex`.
+- Viešoje versijoje įrašas groja ir persuka dalis abiem įrenginių režimais; Ąžuolo Baldų ir Atokių gyvos peržiūros atsidaro.
+- Laikinas Kontūro prisijungimo seansas po darbo ištrintas; naujam įrašui savininkas turės prisijungti iš naujo.
 - Peržiūros versija: https://ehodazas.github.io/idento-prototipai/g2-2/ (1 etapo versija – /g2/, nepakeista).
 - **Nepatikrinta:** tikras telefonas, tikras „Safari“, „Firefox“, ekrano skaityklė.
 
