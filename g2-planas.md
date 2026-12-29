@@ -1,6 +1,6 @@
 # G2 planas ir problemų registras
 
-> Vienas bendras savininko, ChatGPT ir Claude sąrašas. Atnaujinta 2026-12-29, šaka `g2`.
+> Vienas bendras savininko, ChatGPT ir Claude sąrašas. Atnaujinta 2026-12-29, šaka `g2-etapas-2` (1 etapo versija – šaka `g2`).
 > G1 kryptis patvirtinta kaip pagrindas. Rakiname kūrybinę kryptį, ne kiekvieną CSS parametrą.
 
 **Prioritetai:** P0 – negalima rodyti; P1 – trukdo pasiekti tikslą; P2 – pastebima klaida; P3 – smulkmena.
@@ -11,8 +11,8 @@
 | Etapas | Turinys | Būsena |
 |---|---|---|
 | 0 | Registras, būklės patikra, savininko klausimai | Atlikta; klausimai laukia atsakymų |
-| 1 | Techninės klaidos ir regresiniai testai | Techninė dalis atlikta; laukia savininko telefono patikra ir ChatGPT auditas |
-| 2 | Kontūro, Ąžuolo Baldų ir Atokių istorijos | Nepradėta |
+| 1 | Techninės klaidos ir regresiniai testai | Techninė dalis atlikta; ChatGPT patikrino svarbiausias pataisas. **Telefono patikra neatlikta** – savininkas 2026-12-29 leido tęsti be jos; privaloma prieš paleidimą |
+| 2 | Kontūro, Ąžuolo Baldų ir Atokių istorijos | Įgyvendinta; laukia savininko peržiūros ir ChatGPT audito |
 | 3 | Ribotas dizaino tobulinimas | Nepradėta |
 | 4 | Tekstai, kontaktai, komercinė pusė | Nepradėta |
 | 5 | Kadrų automatika | Nepradėta |
@@ -25,7 +25,7 @@
 | S1 | Vieši kontaktai: el. paštas, telefonas, miestas? | Iki 4 etapo | El. paštas ir telefonas; asmeninio pašto nerodyti | – |
 | S2 | Kas gaus užklausas ir per kokią paslaugą? | Iki 4 etapo | Nemokama formų paslauga arba hostingo PHP; pasirinkti, kai bus aiškus hostingas | – |
 | S3 | Domenas ir hostingas? | Iki 6 etapo | Pirkti tik jums patvirtinus kainą | – |
-| S4 | Kontūras: atrakinti, rodyti vaizdo įrašą ar tik vaizdus? | **Iki 2 etapo** | Jei neatrakinama – trumpas įrašas, kaip veikia parduotuvė | – |
+| S4 | Kontūras: atrakinti, rodyti vaizdo įrašą ar tik vaizdus? | **Iki 2 etapo** | Jei neatrakinama – trumpas įrašas, kaip veikia parduotuvė | Parduotuvė lieka užrakinta (savininkas, 2026-12-29). Prisijungti kadrams ir įrašui leista, slaptažodį įvedė savininkas; jo niekur nesaugome |
 | S5 | Kainos: nerodyti, rodyti „nuo“, ar nuo ko priklauso? | Iki 4 etapo | „Nuo“, jei suma tikra; tai ne paleidimo sąlyga | – |
 | S6 | Kaip prisistato studija ir ar visos paslaugos tikrai teikiamos? | Iki 4 etapo | Dabar rašoma „tie patys žmonės ir piešia, ir programuoja“ – tai reikia patvirtinti | – |
 
@@ -263,6 +263,8 @@
 | N-07 | Parduotuvių dalies tekstas telefone 3,0–3,2:1, kompiuteryje 4,47:1 | Naujas testavimas | P1 | Ištaisyta: patamsintas fonas; testas @contrast |
 | N-08 | Telefone be AVIF palaikymo (senesni „Safari“) pradžioje rodytas kompiuterio fonas | WebKit testas | P2 | Ištaisyta: pridėtas WebP telefono fonas; testas @images |
 | N-09 | G2 taisymo metu atsirado klaidingas meniu mygtuko `aria-expanded` | Starterio `gate` | P1 | Ištaisyta prieš paskelbimą; testas @navigation |
+| N-10 | Perjungus kalbą projekto puslapyje ir vėliau paspaudus „Noriu panašios“ prie kito darbo, formoje likdavo ankstesnis (1 etapo klaida) | 2 etapo testas | P1 | Ištaisyta: kalbos žymė rašoma tik puslapiuose su forma; testas @stories |
+| N-11 | Perbrauktas šrifto nulis prie kainų atrodė kaip išbraukta suma | 2 etapo peržiūra | P2 | Istorijose ištaisyta; likusi svetainė – 3 etapas |
 | N-06 | Gyvos svetainės pačios turi įėjimo animacijas, todėl pirmą sekundę jų tekstas gali atsirasti dalimis | Naujas testavimas | P3 | Ne IDENTO klaida; projektų kodas nekeičiamas |
 
 ## Nepriklausomo audito radiniai (2026-12-29, `qa-reviewer`; P0 ir P1 nerasta)
@@ -296,6 +298,78 @@
 | V-08 | Kol kas daugiausia 10 darbų, vėliau 20 ir daugiau | Testuota su 1, 10 ir 20 |
 
 **Išsaugota G2:** šeši telefonai, kompaktiškos poros, abi įrenginių versijos, gyvas išbandymas čia ir naujame skirtuke, Kontūras kaip parduotuvė, natūralios spalvos, mažas ženklas, slinkties animacijos, LT ir EN, „Noriu panašios“, demonstracinių darbų žyma, vienas registras, visi ankstesni prototipai.
+
+## 2 etapas: funkcijų inventorizacija (2026-12-29)
+Žymos: **patikrinta šiandien** – pats perėjau gyvoje svetainėje; **iš ataskaitos** – projekto dokumentai, šiandien nekartota; **nerodyti** – netikslu arba nepatvirtinta.
+
+### Kontūras (užrakinta; patikrinta savininkui prisijungus, tema 2026-12-25)
+| Funkcija | Būsena |
+|---|---|
+| Katalogas: 24 prekės ir 6 rinkiniai (30 kortelių), 7 kategorijos, filtras pagal paviršių (ratlankiai – 5 prekės) | Patikrinta šiandien |
+| Paieška: „pirstine“ randa plovimo pirštinę (3 rezultatai) | Patikrinta šiandien |
+| Prekė: ratlankių valiklis 500 ml 14,90 € → 1 l 22,90 € | Patikrinta šiandien |
+| Vedlys: kėbulas 37,90 € (atskirai 42,70 €); ratlankiai su apsauga 40,90 € (45,60 €); kėbulas ir stiklai iki 20 € → stiklų rinkinys 13,90 € | Patikrinta šiandien |
+| Rinkinys su 1 l šampūnu: 44,90 € puslapyje, stalčiuje, `/cart.js` ir „Shopify“ kasoje | Patikrinta šiandien; užsakymas nepateiktas, krepšelis išvalytas |
+| Nemokamo pristatymo juosta (trūksta 15,10 €) | Patikrinta šiandien |
+| Vaizdo įrašas | Padarytas: kompiuteriui 50 s, telefonui 42 s |
+| Nuolaida perkant kelis vienodus produktus | **Nerodoma**: senos nuolaidos tebeveikia, puslapis gali rodyti daugiau, nei imama krepšelyje |
+| Užsakymo užbaigimas dabartinėje temoje, likučio nurašymas | **Nepatikrinta**, puslapyje neteigiama |
+
+### Ąžuolo Baldai V3
+| Funkcija | Būsena |
+|---|---|
+| Stalo konfigūratorius: mediena, forma, ilgis, plotis, kojos, briauna, apdaila; brėžinys, vietų skaičius, kainos dalys | Patikrinta šiandien, 1440 ir 390 px |
+| Kaina: 180 × 90 ąžuolas 1 350 € → 240 cm 1 680 € → riešutmedis 2 260 € → metaliniai rėmai 2 420 € → 100 cm 2 630 € → lakas 2 720 € | Patikrinta šiandien; **briauna ir užapvalinti kampai kainos nekeičia** |
+| Telefone brėžinys ir kaina lieka viršuje, kol renkamasi | Patikrinta tik pirmame ekrane; slinkimas – įrašant |
+| „Mano projektas“ → užklausa su konfigūracija ir suma | Patikrinta šiandien. Saugoma tik naršyklėje |
+| Kambario patikra, dalijimasis nuoroda, medienos palyginimas | Iš projekto testų; adresas su konfigūracija matytas šiandien |
+| Užklausos siuntimas | **Demonstracinis**, pati svetainė tai parašo |
+| Baldų nuotraukos | Svetainė jas vadina iliustraciniais pavyzdžiais, ne atliktais baldais – IDENTO turi pasakyti tą patį |
+
+### Atokiai
+| Funkcija | Būsena |
+|---|---|
+| Planas: be datų 5 nameliai; birželio 11–13 d., 2 svečiai → laisvi 3 iš 5 | Patikrinta šiandien, LT 1440 ir EN 390 px |
+| Kortelė „Šilas“: 2 × 149 € + valymas 30 € = 328 € | Patikrinta šiandien |
+| Namelio puslapis su užimtumo kalendoriumi, datos išlieka | Patikrinta šiandien |
+| Užklausa su pirtimi 388 €; pabaigoje parašyta, kad niekur neišsiųsta | Patikrinta šiandien |
+| Filtras „su šunimi“, siūlomos kitos datos | Iš projekto testų |
+| LT ↔ EN | Datos ir svečių skaičius nuorodoje lieka; **užklausos puslapyje namelis į kalbos nuorodą neperduodamas**. Projekto kodas nekeičiamas; IDENTO nerašys, kad išlieka viskas |
+| Rezervavimas ir mokėjimas | **Nėra**: tai užklausa, užimtumas ir kainos – pavyzdiniai |
+
+### Kas padaryta
+| Puslapis | Pagrindinė demonstracija |
+|---|---|
+| `/darbai/konturas/`, `/en/work/konturas/` | Pirkimo įrašas su keturiomis dalimis ir trys tikri vedlio atsakymai |
+| `/darbai/azuolo-baldai/`, `/en/work/azuolo-baldai/` | Šeši konfigūratoriaus pakeitimai su kainos skirtumu |
+| `/darbai/atokiai/`, `/en/work/atokiai/` | Planas keturiems svečių atvejams, kelias nuo datos iki 388 € |
+
+- **Registras:** kadrų aprašai `saltinis/g2/istorijos-kadrai.json`. `node scripts/g2-istorijos.mjs` juos perdaro ir **nepriima kadro, jei ekrane nėra laukiamos kainos** – lieka ankstesnis. Tinka 5 etapo automatikai.
+- **Įrašas:** `node scripts/g2-filmas.mjs konturas d --sesija failas`, scenarijus `saltinis/g2/filmai-scenarijai.mjs`. Kontūrui visada reikia savininko prisijungimo.
+- **Įrašas filmuotas tikroje parduotuvėje** kadras po kadro, žymeklis pridėtas, tarpai tarp puslapių iškirpti.
+
+### Patikros
+- Starterio `gate`: **PASS** – 364 testai praėjo, 0 krito, 30 praleisti (skirti kitam įrenginiui). `gate:final` – 6 etapas.
+- WebKit („Safari“ variklis, „Windows“): 72 testai. Pirmą kartą praėjo 68; 4 kritimai buvo testų, ne svetainės, klaidos (per greitas slinkimas, mažesnis ekranas, neperimama įrašo užklausa) – testai pataisyti ir praėjo. Įrašas WebKit groja.
+- Peržiūros versija: https://ehodazas.github.io/idento-prototipai/g2-2/ (1 etapo versija – /g2/, nepakeista).
+- **Nepatikrinta:** tikras telefonas, tikras „Safari“, „Firefox“, ekrano skaityklė.
+
+### 2 etapo audito radiniai (`qa-reviewer`, 2026-12-29; P0 nerasta)
+| ID | Problema | Prioritetas | Būsena |
+|---|---|---|---|
+| E2-01 | Telefone pasirinkus Kontūro ar Atokių atvejį, atsakymas atsirasdavo už ekrano | P1 | Ištaisyta: atsiveria po pasirinkimu; testas |
+| E2-02 | Ąžuolo brėžinys žemame ekrane ir 200 % mastelyje uždengdavo pasirinkimus | P1 | Ištaisyta: prilimpa tik aukštesniame nei 700 px ekrane; testas |
+| E2-03 | Klaviatūra patekdavo į paslėptus įrašo valdiklius | P1 | Ištaisyta; testas |
+| E2-04 | Telefone paspaudus įrašo dalį, jis leidžiamas už ekrano | P1 | Ištaisyta: puslapis grįžta prie įrašo; testas |
+| E2-05 | Įrašo klaidos pranešimas už ekrano, nėra kaip pakartoti | P2 | Ištaisyta: pranešimas ant įrašo, mygtukas lieka; testas |
+| E2-06 | Du kadrai su perpjauta antrašte | P2 | Ištaisyta |
+| E2-07 | Neįskaitomi maži ekranvaizdžiai | P2 | Ištaisyta: Ąžuolo telefonai didesni ir perbraukiami, puslapiai fotografuojami siauresniame lange |
+| E2-08 | Kontūro „Trys smulkmenos“ nesubalansuota | P2 | Ištaisyta |
+| E2-09 | Atokių planas netelpa į ekraną | P2 | Ištaisyta: aukštis ribojamas pagal ekraną |
+| E2-10 | Visų trijų puslapių pradžia per panaši | P2 | Iš dalies: Ąžuolo pradžią veda brėžinys su kaina, įrenginiai perkelti žemyn. Bendra pabaiga (kaip padaryta, „Noriu panašios“) palikta tyčia; vertinti 3 etape |
+| E2-11 | Įrašo dalių mygtukai 36 px | P2 | Ištaisyta: 44 px |
+| E2-12–14 | Pavieniai LT ir EN tekstai | P2–P3 | Ištaisyta |
+| E2-15 | Kontūro kainų nulis perbrauktas ir pačioje parduotuvėje, todėl ekranvaizdžiuose primena išbrauktą kainą | P3 | Projekto kodas nekeičiamas; siūlymas Kontūrui |
 
 ## Žinomi apribojimai
 - `Esc` neveikia, kol klaviatūra yra įterptoje kitos kilmės svetainėje (BUG-13).
