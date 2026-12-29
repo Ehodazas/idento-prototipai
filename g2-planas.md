@@ -65,7 +65,7 @@
 | Atkartojimas | Atokiai → „Išbandyti čia“ → „Telefonas“ |
 | Buvo → turi būti | Svetainė 0,25 s ryškėja virš ekranvaizdžio, tad matyti abu → Matomas arba ekranvaizdis, arba svetainė |
 | Prioritetas | P1 |
-| Priežastis ir sprendimas | Priežastis patvirtinta kadras po kadro. Dabar trys būsenos: kraunama, veikia, klaida; sluoksniai pakeičiami vienu kadru. Pavėluoti atsakymai atmetami. Adresas tikrinamas atskirai, nes iframe klaidos nepraneša |
+| Priežastis ir sprendimas | Priežastis – G1 svetainė per 0,25 s ryškėja virš ekranvaizdžio; su tikra „Atokių“ svetaine užfiksuotas vienas toks kadras (92 % ryškumo). Lėtoje testinėje naršyklėje ilgesnio dubliavimosi atkartoti nepavyko, todėl šio testo kritimas su G1 nėra įrodymas. Dabar trys būsenos: kraunama, veikia, klaida; sluoksniai pakeičiami vienu kadru. Pavėluoti atsakymai atmetami. Adresas tikrinamas atskirai, nes iframe klaidos nepraneša |
 | Priėmimo kriterijus | Nė vieno kadro su abiem sluoksniais; greiti paspaudimai; vėluojantis ankstesnis darbas; ryšio klaida; HTTP 500 |
 | Testas | @preview BUG-03 (4 testai) |
 | Būsena | **Ištaisyta** · commit `8205a8e` |
@@ -238,6 +238,19 @@
 | Priėmimo kriterijus | LT ir EN; 5 darbai su nuoroda, 1 su paaiškinimu |
 | Testas | @honest (3 testai) |
 | Būsena | **Ištaisyta** · commit `8205a8e` |
+
+## Atkartojimas ir rezultatai
+| Patikra | G1 | G2 |
+|---|---|---|
+| Regresiniai testai, telefonas ir kompiuteris | krito visų 16 klaidų testai (BUG-03 – žr. pastabą prie jo) | praeina |
+| Starterio `gate` | neleistas | **PASS**: 253 praėjo, 0 krito, 25 praleisti (skirti kitam įrenginiui) |
+| WebKit („Safari“ variklis) | – | 43 funkciniai testai praėjo; po paskutinio pakeitimo pakartoti 7 |
+| Gyvos svetainės mastelis 1366 px lange | 0,48 | 1 |
+| Nuorodų dėžės, atidarančios ne tą darbą | 5 iš 6 | 0 |
+| Šeši telefonai matomi, lėtas ryšys, kompiuteris, vieša nuoroda | 5,5 s | 2,1 s |
+| Kontaktų kalbos nuorodos kontrastas, 1440 px | 2,4:1 | ≥ 4,5:1 |
+| „Lighthouse“ telefonui, vieša nuoroda | 91, 97 | 90, 97, 91 (mediana 91) |
+
 
 ## Papildomai rasta 1 etape
 | ID | Problema | Šaltinis | Prioritetas | Būsena |
