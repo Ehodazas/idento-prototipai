@@ -80,3 +80,4 @@ h1,h2,h3{font-weight:500;text-wrap:balance;font-stretch:112%}h1{font-size:var(--
 @media(max-width:759px){.kal li:nth-child(2){scroll-initial-target:nearest}.home .dar{content-visibility:auto;contain-intrinsic-size:auto 3300px}.visi .dar{content-visibility:visible!important}}
 @media(prefers-reduced-motion:reduce){.home .pz1{position:relative!important}}
 @media(max-width:360px){.eig li{grid-template-columns:88px minmax(0,1fr);gap:0 16px}.eig h3{font-size:1.25rem}}
+@media(max-width:759px){.home .kor{content-visibility:auto;contain-intrinsic-size:auto 470px}.visi .kor{content-visibility:visible!important}}
