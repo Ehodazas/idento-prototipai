@@ -1,0 +1,312 @@
+# G2 planas ir problemų registras
+
+> Vienas bendras savininko, ChatGPT ir Claude sąrašas. Atnaujinta 2026-12-29, šaka `g2`.
+> G1 kryptis patvirtinta kaip pagrindas. Rakiname kūrybinę kryptį, ne kiekvieną CSS parametrą.
+
+**Prioritetai:** P0 – negalima rodyti; P1 – trukdo pasiekti tikslą; P2 – pastebima klaida; P3 – smulkmena.
+**Būsenos:** ištaisyta (yra testas arba nurodyta rankinė patikra) · apribojimas · nepatvirtinta · 2–7 etapas.
+**Testai:** `testai/g2/features.spec.mjs`; paleidimas `node testai/g2/paleisti.mjs gate`. Su `SVETAINE=g1` tie patys testai leidžiami senai versijai – taip klaidos atkartotos.
+
+## Etapai
+| Etapas | Turinys | Būsena |
+|---|---|---|
+| 0 | Registras, būklės patikra, savininko klausimai | Atlikta; klausimai laukia atsakymų |
+| 1 | Techninės klaidos ir regresiniai testai | Techninė dalis atlikta; laukia savininko telefono patikra ir ChatGPT auditas |
+| 2 | Kontūro, Ąžuolo Baldų ir Atokių istorijos | Nepradėta |
+| 3 | Ribotas dizaino tobulinimas | Nepradėta |
+| 4 | Tekstai, kontaktai, komercinė pusė | Nepradėta |
+| 5 | Kadrų automatika | Nepradėta |
+| 6 | Galutinis auditas, `gate:final`, paleidimas Lietuvai | Nepradėta |
+| 7 | Užsienio rinka | Nepradėta |
+
+## Savininko sprendimai (0 etapas)
+| # | Klausimas | Kada reikia | Mano siūlymas | Atsakymas |
+|---|---|---|---|---|
+| S1 | Vieši kontaktai: el. paštas, telefonas, miestas? | Iki 4 etapo | El. paštas ir telefonas; asmeninio pašto nerodyti | – |
+| S2 | Kas gaus užklausas ir per kokią paslaugą? | Iki 4 etapo | Nemokama formų paslauga arba hostingo PHP; pasirinkti, kai bus aiškus hostingas | – |
+| S3 | Domenas ir hostingas? | Iki 6 etapo | Pirkti tik jums patvirtinus kainą | – |
+| S4 | Kontūras: atrakinti, rodyti vaizdo įrašą ar tik vaizdus? | **Iki 2 etapo** | Jei neatrakinama – trumpas įrašas, kaip veikia parduotuvė | – |
+| S5 | Kainos: nerodyti, rodyti „nuo“, ar nuo ko priklauso? | Iki 4 etapo | „Nuo“, jei suma tikra; tai ne paleidimo sąlyga | – |
+| S6 | Kaip prisistato studija ir ar visos paslaugos tikrai teikiamos? | Iki 4 etapo | Dabar rašoma „tie patys žmonės ir piešia, ir programuoja“ – tai reikia patvirtinti | – |
+
+## 1 etapo klaidos
+
+### BUG-01. Darbų kortelės telefone nukirptos
+| | |
+|---|---|
+| Šaltinis | Claude auditas; patvirtinta teste |
+| Kur, sąlygos | /, /en/ (pradžia); 320–480 px, Chromium; kol kortelė dar neatvaizduota |
+| Atkartojimas | Atidaryti pradžią telefone, slinkti iki „Atrinkti darbai“ |
+| Buvo → turi būti | Kortelė 470 px pločio, ekranas – 390 → Kortelė telpa į ekraną |
+| Prioritetas | P0 |
+| Priežastis ir sprendimas | `contain-intrinsic-size: auto 470px` davė 470 px ir pločiui, ne tik aukščiui. Pakeista į `contain-intrinsic-block-size`, stulpelis – `minmax(0,1fr)` |
+| Priėmimo kriterijus | 6 pločiai, 5 puslapiai, tikrinama ir dar neslinkus, ir po slinkimo; tikrinami ir vidiniai elementai |
+| Testas | @cards BUG-01 (5 testai) |
+| Būsena | **Ištaisyta** · commit `8205a8e` |
+
+### BUG-02. Vėluoja pirmo ekrano vaizdai
+| | |
+|---|---|
+| Šaltinis | ChatGPT; Claude matavimas |
+| Kur, sąlygos | /, /en/, projekto, paslaugų, studijos, kontaktų puslapiai; Tuščia talpykla, lėtas ryšys |
+| Atkartojimas | Atidaryti su nauja talpykla, sulėtinti ryšį |
+| Buvo → turi būti | 4–6 telefonai ir viršutiniai fonai `loading=lazy`; kol kraunasi – tuščias baltas ekranas → Matomi vaizdai kraunami iškart, laukiant matyti miniatiūra |
+| Prioritetas | P1 |
+| Priežastis ir sprendimas | Visi pirmo ekrano vaizdai kraunami iškart; įrašytos 24 px neryškios miniatiūros (24 vnt., 8 KB iš viso); projekto puslapyje pirmenybė kompiuterio kadrui |
+| Priėmimo kriterijus | Nė vieno `lazy` matomoje dalyje; miniatiūra yra prieš atsisiunčiant vaizdą; LCP ir CLS nepablogėja |
+| Testas | @images (2 testai) |
+| Būsena | **Ištaisyta** · commit `8205a8e` |
+
+### BUG-03. Perjungiant gyvą peržiūrą dubliuojasi vaizdas
+| | |
+|---|---|
+| Šaltinis | ChatGPT |
+| Kur, sąlygos | Visi darbai, peržiūra; Kompiuteris ir telefonas |
+| Atkartojimas | Atokiai → „Išbandyti čia“ → „Telefonas“ |
+| Buvo → turi būti | Svetainė 0,25 s ryškėja virš ekranvaizdžio, tad matyti abu → Matomas arba ekranvaizdis, arba svetainė |
+| Prioritetas | P1 |
+| Priežastis ir sprendimas | Priežastis patvirtinta kadras po kadro. Dabar trys būsenos: kraunama, veikia, klaida; sluoksniai pakeičiami vienu kadru. Pavėluoti atsakymai atmetami. Adresas tikrinamas atskirai, nes iframe klaidos nepraneša |
+| Priėmimo kriterijus | Nė vieno kadro su abiem sluoksniais; greiti paspaudimai; vėluojantis ankstesnis darbas; ryšio klaida; HTTP 500 |
+| Testas | @preview BUG-03 (4 testai) |
+| Būsena | **Ištaisyta** · commit `8205a8e` |
+
+### BUG-04. Gyva kompiuterio svetainė per maža
+| | |
+|---|---|
+| Šaltinis | Claude auditas |
+| Kur, sąlygos | Peržiūra; 1366×768: mastelis 0,49 |
+| Atkartojimas | Atidaryti gyvą svetainę |
+| Buvo → turi būti | Tekstas 8–10 px → Tikras dydis |
+| Prioritetas | P1 |
+| Priežastis ir sprendimas | Gyvos svetainės langas užima visą ekraną, valdikliai – vienoje eilutėje. Kompiuterio versija rodoma tikru dydžiu nuo 1024 px pločio lango, telefono – 390 px tikru dydžiu, tikrame telefone – per visą plotį. Kompaktiškos poros nuotraukose liko |
+| Priėmimo kriterijus | Mastelis ≥ 95 % 1280, 1366, 1920 px ir telefone |
+| Testas | @preview BUG-04 |
+| Būsena | **Ištaisyta; kompiuterio versija telefone lieka sumažinta, apie tai parašyta** · commit `8205a8e` |
+
+### BUG-05. Rodyklės nepaiso filtro
+| | |
+|---|---|
+| Šaltinis | ChatGPT, Claude |
+| Kur, sąlygos | /darbai/, /en/work/; Visur |
+| Atkartojimas | Filtras „Elektroninės parduotuvės“ → Kontūras → „Kitas darbas“ |
+| Buvo → turi būti | Atsidaro Ąžuolo Baldai → Tik tos pačios kategorijos darbai |
+| Prioritetas | P1 |
+| Priežastis ir sprendimas | Kaimynai imami iš filtruoto sąrašo; vienam darbui rodyklės slepiamos |
+| Priėmimo kriterijus | LT ir EN; 1, 10, 20 darbų |
+| Testas | @filter (2), @count (3) |
+| Būsena | **Ištaisyta** · commit `8205a8e` |
+
+### BUG-06. Keičiant kalbą dingsta formos tekstas
+| | |
+|---|---|
+| Šaltinis | ChatGPT, Claude |
+| Kur, sąlygos | /kontaktai/, pradžios forma; Visur |
+| Atkartojimas | Užpildyti EN formą → LT |
+| Buvo → turi būti | Vardas, paštas ir aprašymas dingsta → Lieka viskas |
+| Prioritetas | P1 |
+| Priežastis ir sprendimas | Juodraštis `sessionStorage`: tik šiame skirtuke, niekur nesiunčiamas. Nauja nuoroda („Noriu panašios“) svarbesnė už seną pasirinkimą. Mygtukas „Išvalyti formą“; paruoštas išvalymas po sėkmės |
+| Priėmimo kriterijus | EN→LT→EN visi 5 laukai; išvalymas mygtuku ir po įvykio `issiusta`; jokių užklausų |
+| Testas | @contact-form BUG-06 (2 testai) |
+| Būsena | **Ištaisyta** · commit `8205a8e` |
+
+### BUG-07. Telefonų paspaudimo zonos
+| | |
+|---|---|
+| Šaltinis | ChatGPT (nepatvirtinta); Claude patvirtino |
+| Kur, sąlygos | Pradžia; ≥ 760 px |
+| Atkartojimas | Spausti „Atokiai“ nuorodos dėžės centrą |
+| Buvo → turi būti | Visų 6 nuorodų dėžės buvo toje pačioje vietoje eilės viduryje: centras atidarė Pulsą, o tarpas tarp telefonų – Vetorą → Nuoroda yra ten, kur telefonas |
+| Prioritetas | P1 |
+| Priežastis ir sprendimas | Klaida tikra. Dėžės vieta apskaičiuojama iš tos pačios geometrijos; tušti tarpai nebepaspaudžiami |
+| Priėmimo kriterijus | Centras ir 4 kraštai × 6 telefonai × 3 pločiai × 2 slinkties padėtys; lietimas; Tab ir Enter |
+| Testas | @deck BUG-07 (2 testai) |
+| Būsena | **Ištaisyta** · commit `8205a8e` |
+
+### BUG-08. Mažas kontaktų kontrastas
+| | |
+|---|---|
+| Šaltinis | Claude auditas |
+| Kur, sąlygos | Kontaktai, pradžios forma, kalbos nuoroda; 390 ir 1440 px |
+| Atkartojimas | Išmatuoti pikselius po tekstu |
+| Buvo → turi būti | 3,3–4,3:1 → ≥ 4,5:1 (dideliam ≥ 3:1) |
+| Prioritetas | P1 |
+| Priežastis ir sprendimas | Patamsintas vakaro fonas, kalbos nuoroda – pagrindine teksto spalva |
+| Priėmimo kriterijus | 12 vietų, vertinami blogiausi 2 % fono |
+| Testas | @contrast BUG-08 (12 testų) |
+| Būsena | **Ištaisyta** · commit `8205a8e` |
+
+### BUG-09. Juoduojantys darbo eigos ekranai
+| | |
+|---|---|
+| Šaltinis | Claude auditas |
+| Kur, sąlygos | Pradžia, paslaugos; Slenkant |
+| Atkartojimas | Lėtai slinkti per „Nuo pirmo pokalbio“ |
+| Buvo → turi būti | Ekranas pusiau juodas → Visada pilnas |
+| Prioritetas | P2 |
+| Priežastis ir sprendimas | Atidengimo animacija pašalinta: ji nieko nepaaiškino (pagal `animate` taisykles). Nauji piešiniai – 3 etapas |
+| Priėmimo kriterijus | 10 slinkties padėčių abiem kryptimis |
+| Testas | @contrast BUG-09 |
+| Būsena | **Ištaisyta** · commit `8205a8e` |
+
+### BUG-10. „Pirmyn“ neatidaro darbo
+| | |
+|---|---|
+| Šaltinis | Claude auditas |
+| Kur, sąlygos | Visur, kur yra peržiūra; Visur |
+| Atkartojimas | Atidaryti darbą → Atgal → Pirmyn |
+| Buvo → turi būti | Pasikeičia adresas, darbas neatsidaro → Adresas ir darbas sutampa |
+| Prioritetas | P1 |
+| Priežastis ir sprendimas | Adresas – vienintelis būsenos šaltinis; slinktį atkuria naršyklė |
+| Priėmimo kriterijus | Atgal, pirmyn, perjungimas, perkrovimas, tiesioginė nuoroda, fokusas, slinktis |
+| Testas | @history (3 testai) |
+| Būsena | **Ištaisyta** · commit `8205a8e` |
+
+### BUG-11. Siaurame lange nepatogu versti telefonus pele
+| | |
+|---|---|
+| Šaltinis | Claude auditas |
+| Kur, sąlygos | Pradžia, paslaugos; < 760 px (parduotuvės kelias < 900 px), pelė |
+| Atkartojimas | Susiaurinti langą |
+| Buvo → turi būti | Nėra valdiklių → Rodyklės |
+| Prioritetas | P2 |
+| Priežastis ir sprendimas | Dvi rodyklės po eile; rodomos tik turint pelę ir kai eilė netelpa. Vertikalus slinkimas neliečiamas |
+| Priėmimo kriterijus | Rodyklės veikia, telefone ir plačiame lange jų nėra |
+| Testas | @deck BUG-11 |
+| Būsena | **Ištaisyta** · commit `8205a8e` |
+
+### BUG-12. Po navigacija persišviečia tekstas
+| | |
+|---|---|
+| Šaltinis | ChatGPT, Claude |
+| Kur, sąlygos | Visi; Slenkant |
+| Atkartojimas | Slinkti pradžią 40–140 px |
+| Buvo → turi būti | Fonas 94 %, o pirmus 140 px dar permatomesnis → Nepermatoma |
+| Prioritetas | P2 |
+| Priežastis ir sprendimas | Fonas nepermatomas ir atsiranda per 14 px, dar prieš tekstui pasiekiant juostą; naršyklėms be slinkties animacijų – iškart |
+| Priėmimo kriterijus | 0–480 px kas 12 px |
+| Testas | @contrast BUG-12 |
+| Būsena | **Ištaisyta** · commit `8205a8e` |
+
+### BUG-13. Esc gyvoje peržiūroje
+| | |
+|---|---|
+| Šaltinis | Claude auditas |
+| Kur, sąlygos | Peržiūra; Fokusas įterptoje svetainėje |
+| Atkartojimas | Spustelėti svetainėje, spausti Esc |
+| Buvo → turi būti | Neužsidaro → Aiškus išėjimas |
+| Prioritetas | P2 |
+| Priežastis ir sprendimas | Naršyklių saugumo riba: klavišai lieka kitos kilmės iframe. Neapeinama. „Uždaryti“ visada matomas, Tab iš svetainės veda į jį, yra „Praleisti įterptą svetainę“ ir paaiškinimas |
+| Priėmimo kriterijus | Išeiti galima pele, lietimu ir klaviatūra |
+| Testas | @preview BUG-13 |
+| Būsena | **Apribojimas dokumentuotas; **Esc pačioje svetainėje neveikia**** · commit `8205a8e` |
+
+### BUG-14. Be vaizdo plokštės dingsta telefonų apačios
+| | |
+|---|---|
+| Šaltinis | Claude auditas |
+| Kur, sąlygos | Pradžia; ≥ 760 px, `--disable-gpu` |
+| Atkartojimas | Slinkti 450 px |
+| Buvo → turi būti | Dingsta trijų telefonų apačios (7,4 % srities) → Sveiki telefonai |
+| Prioritetas | P1 |
+| Priežastis ir sprendimas | Priežastis – viena bendra 3D erdvė šešiems telefonams. Dabar kiekvienas turi savo; vaizdas tas pats |
+| Priėmimo kriterijus | Slinkus vaizdas sutampa su pradiniu |
+| Testas | @deck BUG-14 |
+| Būsena | **Ištaisyta** · commit `8205a8e` |
+
+### BUG-15. Šešėlis neatitinka pakelto telefono
+| | |
+|---|---|
+| Šaltinis | Claude auditas |
+| Kur, sąlygos | Pradžia; ≥ 760 px |
+| Atkartojimas | Užvesti ant telefono |
+| Buvo → turi būti | Telefonas pakyla, šešėlis lieka, po Pulsu šviesus ruožas → Telefonas stovi ant savo šešėlio |
+| Prioritetas | P2 |
+| Priežastis ir sprendimas | Telefonas nebekyla, o pasislenka atbraila į priekį; po juo atsiranda jo paties šešėlis. Scena nekeista |
+| Priėmimo kriterijus | Apačia nepakyla, šešėlis matomas |
+| Testas | @deck BUG-15 ir akimis |
+| Būsena | **Ištaisyta** · commit `8205a8e` |
+
+### BUG-16. Klaidinantys tekstai apie Kontūrą
+| | |
+|---|---|
+| Šaltinis | Claude auditas |
+| Kur, sąlygos | Pradžia, Kontūro puslapis, peržiūra; LT, EN |
+| Atkartojimas | Atidaryti Kontūro puslapį |
+| Buvo → turi būti | „Išbandykite“, „svetainės tikros ir veikia“ → Aišku, ką galima išbandyti |
+| Prioritetas | P1 |
+| Priežastis ir sprendimas | „Kol kas tik vaizdai“, „Funkcijos“, pataisytas darbų įvadas |
+| Priėmimo kriterijus | LT ir EN; 5 darbai su nuoroda, 1 su paaiškinimu |
+| Testas | @honest (3 testai) |
+| Būsena | **Ištaisyta** · commit `8205a8e` |
+
+## Papildomai rasta 1 etape
+| ID | Problema | Šaltinis | Prioritetas | Būsena |
+|---|---|---|---|---|
+| N-01 | Telefone po antrašte matoma horizontali fono siūlė (yra ir G1) | Naujas testavimas | P2 | Ištaisyta: fono viršus švelniai pereina į puslapio spalvą |
+| N-02 | 1366×700 lange peržiūros mygtukas „Išbandyti čia“ nukirptas | Naujas testavimas | P2 | Ištaisyta: mygtukai vienoje eilutėje. Papildyta A-04 |
+| N-03 | Peržiūroje po nauju pavadinimu galėjo likti ankstesnio darbo vaizdas, kol naujas kraunasi | Kodo peržiūra | P2 | Ištaisyta: kiekvienam darbui kuriamas naujas vaizdas su miniatiūra |
+| N-04 | Meniu mygtukas neturėjo `aria-expanded`, puslapyje buvo dvi navigacijos kopijos | Starterio testai | P2 | Ištaisyta: viena navigacija |
+| N-05 | Projekto puslapio nuoroda „Kitas darbas“ eina per visus darbus, ne pagal filtrą | Kodo peržiūra | P3 | Palikta: puslapis atidaromas ir tiesiogiai, filtro ten nėra. Spręsti 2 etape |
+| N-07 | Parduotuvių dalies tekstas telefone 3,0–3,2:1, kompiuteryje 4,47:1 | Naujas testavimas | P1 | Ištaisyta: patamsintas fonas; testas @contrast |
+| N-08 | Telefone be AVIF palaikymo (senesni „Safari“) pradžioje rodytas kompiuterio fonas | WebKit testas | P2 | Ištaisyta: pridėtas WebP telefono fonas; testas @images |
+| N-09 | G2 taisymo metu atsirado klaidingas meniu mygtuko `aria-expanded` | Starterio `gate` | P1 | Ištaisyta prieš paskelbimą; testas @navigation |
+| N-06 | Gyvos svetainės pačios turi įėjimo animacijas, todėl pirmą sekundę jų tekstas gali atsirasti dalimis | Naujas testavimas | P3 | Ne IDENTO klaida; projektų kodas nekeičiamas |
+
+## Nepriklausomo audito radiniai (2026-12-29, `qa-reviewer`; P0 ir P1 nerasta)
+| ID | Problema | Prioritetas | Būsena |
+|---|---|---|---|
+| A-01 | Po „Pašalinti“ pakartotas „Noriu panašios“ nebeveikia (G2 klaida) | P2 | Ištaisyta; testas A-01 |
+| A-02 | Antrą kartą paspaudus „Aptarti parduotuvę“ lieka senas pasirinkimas (G2 klaida) | P2 | Ištaisyta; testas A-02 |
+| A-03 | Pradžios paslaugų tekstas blunka dar matomas (yra ir G1) | P2 | Ištaisyta: blukimas pašalintas, lakštas tiesiog uždengia; testas A-03 |
+| A-04 | Žemame lange peržiūros veiksmai pasislėpę | P2 | Ištaisyta: pagrindiniai mygtukai visada matomi; testas A-04 |
+| A-05 | Tarpas neaktyvuoja „Išbandyti čia“ projekto puslapyje | P2 | Ištaisyta: elementas – paprasta nuoroda, veikia Enter |
+| A-06 | 320 px plotyje ženklas susitraukia | P2 | Ištaisyta: siauriausiuose ekranuose lieka tik IDENTO; testas A-06 |
+| A-07 | 760–1024 px plotyje nukirpti telefonų užrašai | P2 | Ištaisyta: iki 1039 px rūšis rodoma tik prie parduotuvės, kitiems ji lieka kortelėse; testas A-07 |
+| A-08 | Registre neužpildytos vietos | P2 | Ištaisyta |
+| A-09 | Perkrovus gyva peržiūra virsta vaizdais | P3 | Ištaisyta; testas A-09 |
+| A-10 | 844×390 px lange gyvai svetainei lieka mažai vietos | P3 | Ištaisyta; testas A-04 |
+| A-11 | Be JavaScript formoje nepaaiškinta, kodėl mygtukas neveikia | P3 | Ištaisyta: pridėtas paaiškinimas |
+| A-12 | Nepavykus įkelti, ekranvaizdis atrodo kaip veikianti svetainė | P3 | Ištaisyta: vaizdas išblukintas, virš jo pranešimas |
+| A-13 | Kompiuterio versija telefone neįskaitoma | P3 | Paaiškinta tekstu; ar slėpti pasirinkimą – 3 etapas |
+| A-14 | „Tie patys žmonės ir piešia, ir programuoja“ – nepatvirtinta | – | 4 etapas, S6 |
+
+## Ankstesnės savininko pastabos
+| ID | Pastaba | Būsena |
+|---|---|---|
+| V-01 | Rodoma sena Kontūro versija | Ištaisyta F etape: 2026-12-24 kadrai |
+| V-02 | Per dideli ekranvaizdžiai | Išspręsta G1, išlaikyta |
+| V-03 | Ryškios spalvos, milžiniškas logotipas, oranžinė poraštė | Išspręsta G1, išlaikyta |
+| V-04 | Abstraktūs tekstai | Iš dalies; galutinai – 4 etapas |
+| V-05 | EN kalboje rodomi LT ekranvaizdžiai | Atokiai ir Pulsas turi EN; kitiems – 7 etapas |
+| V-06 | Nerealistiški įrenginiai | Išspręsta G1, išlaikyta |
+| V-07 | Uždarius peržiūrą puslapis nušokdavo | Išspręsta; testas @history |
+| V-08 | Kol kas daugiausia 10 darbų, vėliau 20 ir daugiau | Testuota su 1, 10 ir 20 |
+
+**Išsaugota G2:** šeši telefonai, kompaktiškos poros, abi įrenginių versijos, gyvas išbandymas čia ir naujame skirtuke, Kontūras kaip parduotuvė, natūralios spalvos, mažas ženklas, slinkties animacijos, LT ir EN, „Noriu panašios“, demonstracinių darbų žyma, vienas registras, visi ankstesni prototipai.
+
+## Žinomi apribojimai
+- `Esc` neveikia, kol klaviatūra yra įterptoje kitos kilmės svetainėje (BUG-13).
+- Jei svetainė uždraustų rodymą iframe (`X-Frame-Options`), naršyklė to nepraneštų. Dabartinės penkios svetainės to nedraudžia; po 9 s vis tiek pasiūloma nauja kortelė tik tuomet, kai puslapis dar neįsikrovęs.
+- „WebKit“ versija „Windows“ sistemoje nerodo 3D. Tikras „Safari“ ir tikras telefonas **nepatikrinti**.
+- Playwright „Firefox“ šiame kompiuteryje nepasileidžia, todėl „Firefox“ **nepatikrinta**.
+- Išjungus JavaScript peržiūros, filtrų ir formos nėra; turinys ir nuorodos lieka.
+
+## Būsimi etapai (tik registruota)
+**2. Projektų istorijos:** išsamūs Kontūro, Ąžuolo Baldų ir Atokių puslapiai · vidinių puslapių vaizdai · funkcijų demonstracijos · problema, sprendimas, dizaino argumentai · trumpi optimizuoti vaizdo įrašai, jei verta.
+**3. Ribotas dizaino tobulinimas:** mažiau pasikartojančių darbų pradžioje · kompaktiškesni projektų puslapiai · atskirų projektų atmosfera · darbo eigos ikonėlės · mažiau tuščių vietų (Paslaugos, Studija) · tipografijos hierarchija · kontaktų mygtukas antraštėje.
+**4. Tekstai ir komercinė pusė:** natūralūs LT ir EN terminai · paslaugų struktūra („Dvi paslaugos“ – silpna H1) · kainos pagal S5 · tikri kontaktai ir atsakymo terminai · sąžiningas studijos pristatymas (S6) · priežiūra, nuosavybė, perdavimas · tikras formos siuntimas su patikra serveryje ir apsauga nuo šlamšto. Jokių išgalvotų klientų, atsiliepimų, darbuotojų ar skaičių.
+**5. Projektų atnaujinimas:** kadrai po sėkmingo paskelbimo · kasdienė patikra · LT ir EN kartu · paskutinis geras kadras · tuščio ar klaidingo kadro atmetimas · GitHub automatika (reikia leidimo) · po kadrų paleisti ir `g2-miniatiuros.mjs`. Kontūras – ranka, kol užrakintas.
+**6. Auditas ir paleidimas:** `gate:final` · veikianti forma · privatumo tekstas · domenas, hostingas · sitemap, canonical, hreflang, robots, 404 · Open Graph · struktūriniai duomenys neapsimetant juridiniu asmeniu · saugumo antraštės · galutinis prieinamumas ir našumas.
+**7. Užsienio rinka:** EN Kontūras, Ąžuolo Baldai, Vitra, Vetora (kiekvienam atskiri testai) · tikrų klientų darbai. Paleidimo Lietuvai neblokuoja.
+
+## Telefono patikra (atlieka savininkas, ~10 min.) – **dar neatlikta**
+Nuoroda: https://ehodazas.github.io/idento-prototipai/g2/
+Pirmiausia įrašykite: telefono modelis ____ · sistema ir versija ____ · naršyklė ____
+| # | Ką padaryti | Ko laukti | Gerai / blogai |
+|---|---|---|---|
+| 1 | Atidaryti G2 lietuviškai, tada paspausti EN | Telefonų ekranai niekada nebūna tušti balti; EN kalboje Atokiai ir Pulsas angliški | |
+| 2 | Pirštu perbraukti telefonus, atidaryti tris skirtingus | Atsidaro būtent tas darbas, kurį palietėte; „Atgal“ uždaro peržiūrą | |
+| 3 | Lėtai slinkti per „Atrinkti darbai“ ir „Nuo pirmo pokalbio“ | Kortelės telpa į ekraną, niekas nenukirpta ir nejuoduoja | |
+| 4 | Atokiai → „Išbandyti čia“ → „Kompiuteris“ → „Telefonas“ → „Uždaryti“ | Tekstas skaitomas, vaizdai nesidubliuoja, grįžtate į tą pačią vietą | |
+| 5 | „Darbai“ → „Elektroninės parduotuvės“ → Kontūras; tada „Interneto svetainės“ → perversti kelis | Prie Kontūro rodyklių nėra; tarp svetainių Kontūras nepasirodo | |
+| 6 | „Kontaktai“: įrašyti vardą ir sakinį, paspausti EN, tada LT | Tekstas lieka; po „Išvalyti formą“ dingsta | |
