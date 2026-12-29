@@ -18,6 +18,9 @@
       const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key], next = at(e) >= 0 && items[at(e) + s];
       if (next) { e.preventDefault(); $('a', next).focus(); }
     });
+    // telefone 4–6 vaizdai už ekrano ribų pirma atsiunčiami maži, o pilni – palietus eilę arba puslapiui įsikrovus
+    const sharpen = () => $$('[sizes$=" 20vw"]', deck).forEach(e => { e.sizes = e.sizes.replace(' 20vw', ' 46vw'); });
+    deck.addEventListener('touchstart', sharpen, { once: true, passive: true }); addEventListener('load', () => setTimeout(sharpen, 2500));
     deck.addEventListener('dragstart', e => e.preventDefault());
     if (small.matches && items[1] && !CSS.supports('scroll-initial-target', 'nearest')) {
       const ul = $('ul', deck); ul.scrollLeft = items[1].offsetLeft + items[1].offsetWidth / 2 - ul.clientWidth / 2;
