@@ -402,6 +402,8 @@ Peržiūra: https://ehodazas.github.io/idento-prototipai/g4-langas/ (`/en/` – 
 | 760–1199 px plotyje užrašas tik prie pasirinkto telefono ir Kontūro | P3 |
 | Pakeitus projekto kadrą, reikia perskaičiuoti grindų atspindį | P3 |
 
+„Lighthouse“ telefonui, vieša versija, po 3 matavimus pakaitomis tomis pačiomis sąlygomis: G2-2 – 78, 88, 84 (mediana **84**); „Langas“ – 74, 82, 92 (**82**); „Šešios nišos“ (tik vienas ekranas) – 94, 98, 89 (94). Prieinamumas visur 100, CLS 0. 90 riba šiuose matavimuose nepasiekta nei G2-2, nei „Langui“.
+
 Patikrinta: 14 pločių (320–1920 px), axe viršuje ir apačioje 1440 ir 390 px – 0, visi šeši darbai pele, klaviatūros eilė, lietimas, forma (klaidos, nieko nesiunčia), sumažintas judesys, WebKit (vaizdas ir pasirinkimas). Nepatikrinta: tikras telefonas, tikras „Safari“, „Firefox“, ekrano skaityklė, `gate` ir regresinis rinkinys – šis puslapis dar neįtrauktas.
 
 ## 3.1 etapas: eskizai
