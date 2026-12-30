@@ -392,6 +392,8 @@
 ## 3.1 etapas: eskizai
 - Peržiūra: https://ehodazas.github.io/idento-prototipai/g3-eskizai/a/ ir https://ehodazas.github.io/idento-prototipai/g3-eskizai/b/ (`/en/` – angliškai).
 - Patikrinta: 320–1920 px (10 pločių), axe 1440 ir 390 px – 0 pažeidimų, visi telefonai atidaro savo darbą pele, klaviatūra pasiekiami visi šeši, telefone tikrinti trys. WebKit – tik vaizdas.
+- „Lighthouse“ telefonui, vieša versija, po 3 matavimus pakaitomis (ryšys tuo metu nestabilus): G2-2 – 60, 50, 87; A – 74, 81, 91; B – 91, 97, 86. Tik orientacija: ankstesnė G2 mediana buvo 91, o eskizai yra tik vienas ekranas, ne visas puslapis. Galutinis palyginimas – su pasirinktu variantu.
+- Lėtas ryšys, kompiuteris, vienas matavimas: šeši telefonai matomi G2-2 po 5,8 s, A ir B – po 1,7 s (taip pat orientacija). Atidėtų vaizdų pirmame ekrane nėra; sumažinto judesio režime animacijų nėra.
 - Nepatikrinta: tikras telefonas, regresiniai testai ir `gate` – jie bus leidžiami pasirinktam variantui.
 
 ## Žinomi apribojimai
