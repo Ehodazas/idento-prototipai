@@ -1,6 +1,6 @@
 # G2 planas ir problemų registras
 
-> Vienas bendras savininko, ChatGPT ir Claude sąrašas. Atnaujinta 2026-12-29, šaka `g2-etapas-2` (1 etapo versija – šaka `g2`).
+> Vienas bendras savininko, ChatGPT ir Claude sąrašas. Atnaujinta 2026-12-29, šaka `g2-etapas-3` (1 etapas – `g2`, 2 etapas – `g2-etapas-2`).
 > G1 kryptis patvirtinta kaip pagrindas. Rakiname kūrybinę kryptį, ne kiekvieną CSS parametrą.
 
 **Prioritetai:** P0 – negalima rodyti; P1 – trukdo pasiekti tikslą; P2 – pastebima klaida; P3 – smulkmena.
@@ -12,8 +12,13 @@
 |---|---|---|
 | 0 | Registras, būklės patikra, savininko klausimai | Atlikta; klausimai laukia atsakymų |
 | 1 | Techninės klaidos ir regresiniai testai | Techninė dalis atlikta; ChatGPT patikrino svarbiausias pataisas. **Telefono patikra neatlikta** – savininkas 2026-12-29 leido tęsti be jos; privaloma prieš paleidimą |
-| 2 | Kontūro, Ąžuolo Baldų ir Atokių istorijos | Įgyvendinta; laukia savininko peržiūros ir ChatGPT audito |
-| 3 | Ribotas dizaino tobulinimas | Nepradėta |
+| 2 | Kontūro, Ąžuolo Baldų ir Atokių istorijos | Atlikta; ChatGPT peržiūrėjo 2026-12-30, pastabos perkeltos į 3 etapą |
+| 3.0 | Tekstų tikslumas, atsarginė kopija | Atlikta |
+| 3.1 | Pagrindinis puslapis | Du pirmo ekrano eskizai; **laukia savininko pasirinkimo** |
+| 3.2 | Darbų galerija, projektų pristatymas (ir Ąžuolo Baldų pirmas ekranas) | Nepradėta |
+| 3.3 | Paslaugos, darbo eiga, ikonografija | Nepradėta |
+| 3.4 | Likusios animacijos, kontaktai, poraštė | Nepradėta |
+| 3.5 | Lyginamasis auditas, regresijos | Nepradėta |
 | 4 | Tekstai, kontaktai, komercinė pusė | Nepradėta |
 | 5 | Kadrų automatika | Nepradėta |
 | 6 | Galutinis auditas, `gate:final`, paleidimas Lietuvai | Nepradėta |
@@ -373,6 +378,21 @@
 | E2-11 | Įrašo dalių mygtukai 36 px | P2 | Ištaisyta: 44 px |
 | E2-12–14 | Pavieniai LT ir EN tekstai | P2–P3 | Ištaisyta |
 | E2-15 | Kontūro kainų nulis perbrauktas ir pačioje parduotuvėje, todėl ekranvaizdžiuose primena išbrauktą kainą | P3 | Projekto kodas nekeičiamas; siūlymas Kontūrui |
+
+## 3.0 etapas (2026-12-30)
+| ID | Problema | Šaltinis | Būsena |
+|---|---|---|---|
+| T-01 | Kontūras: „suma visur ta pati“, nors tikrinti tik konkretūs atvejai | ChatGPT auditas | Ištaisyta LT ir EN: įvardytas patikrintas rinkinys (44,90 €) ir žinomas trūkumas perkant kelis vienodus produktus |
+| T-02 | Pradžioje: „rodome tik jos vaizdus“, nors yra įrašas | ChatGPT auditas | Ištaisyta pradžioje, kortelėse, peržiūros lange, LT ir EN |
+| T-03 | Atokiai: „svetainė prasideda nuo teritorijos plano“ | ChatGPT auditas | Ištaisyta LT ir EN: planas – namelių paieškos pagrindas |
+- Senų teiginių paieška visuose 24 puslapiuose: nerasta.
+- Atsarginė kopija: privati saugykla `Ehodazas/idento-studio` (šaltiniai, testai, dokumentai, visos šakos). Prieš įkeliant visa Git istorija patikrinta dėl raktų ir slaptažodžių – nerasta.
+- Kontūro nuolaidų neatitikimas aprašytas pagal 2026-12-25 ataskaitą, iš naujo netikrintas.
+
+## 3.1 etapas: eskizai
+- Peržiūra: https://ehodazas.github.io/idento-prototipai/g3-eskizai/a/ ir https://ehodazas.github.io/idento-prototipai/g3-eskizai/b/ (`/en/` – angliškai).
+- Patikrinta: 320–1920 px (10 pločių), axe 1440 ir 390 px – 0 pažeidimų, visi telefonai atidaro savo darbą pele, klaviatūra pasiekiami visi šeši, telefone tikrinti trys. WebKit – tik vaizdas.
+- Nepatikrinta: tikras telefonas, regresiniai testai ir `gate` – jie bus leidžiami pasirinktam variantui.
 
 ## Žinomi apribojimai
 - `Esc` neveikia, kol klaviatūra yra įterptoje kitos kilmės svetainėje (BUG-13).
