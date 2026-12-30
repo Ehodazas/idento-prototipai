@@ -14,7 +14,7 @@
 | 1 | Techninės klaidos ir regresiniai testai | Techninė dalis atlikta; ChatGPT patikrino svarbiausias pataisas. **Telefono patikra neatlikta** – savininkas 2026-12-29 leido tęsti be jos; privaloma prieš paleidimą |
 | 2 | Kontūro, Ąžuolo Baldų ir Atokių istorijos | Atlikta; ChatGPT peržiūrėjo 2026-12-30, pastabos perkeltos į 3 etapą |
 | 3.0 | Tekstų tikslumas, atsarginė kopija | Atlikta |
-| 3.1 | Pagrindinis puslapis | Du pirmo ekrano eskizai; **laukia savininko pasirinkimo** |
+| 3.1 | Pagrindinis puslapis | „Šešios nišos“ savininko atmestos; sukurta alternatyva „Langas“, **laukia sprendimo** |
 | 3.2 | Darbų galerija, projektų pristatymas (ir Ąžuolo Baldų pirmas ekranas) | Nepradėta |
 | 3.3 | Paslaugos, darbo eiga, ikonografija | Nepradėta |
 | 3.4 | Likusios animacijos, kontaktai, poraštė | Nepradėta |
@@ -388,6 +388,21 @@
 - Senų teiginių paieška visuose 24 puslapiuose: nerasta.
 - Atsarginė kopija: privati saugykla `Ehodazas/idento-studio` (šaltiniai, testai, dokumentai, visos šakos). Prieš įkeliant visa Git istorija patikrinta dėl raktų ir slaptažodžių – nerasta.
 - Kontūro nuolaidų neatitikimas aprašytas pagal 2026-12-25 ataskaitą, iš naujo netikrintas.
+
+## Alternatyva „Langas“ (2026-12-30)
+Peržiūra: https://ehodazas.github.io/idento-prototipai/g4-langas/ (`/en/` – angliškai). Šaka `g3-langas`.
+
+**Nepriklausomas auditas, du ratai (`qa-reviewer`).** Pirmas: 19 radinių, tarp jų P0 – neįskaitomas telefono meniu; išvada „nelenkia G2“. Antras, po taisymų: „jau arti, bet dar nelenkia“, nes trūksta formos, pabaigos langas – kortelė, priartėjimas nukerpa vaizdą. Po antro rato: forma įdėta į langą, priartėjimas centruotas, vaizdai siunčiami tik lankytojui pradėjus rinktis, trijų likusių darbų vaizdai padidinti. **Trečio nepriklausomo vertinimo nebuvo.**
+
+| Liko | Prioritetas |
+|---|---|
+| Telefonai uždengia apatinį lango trečdalį | P2 |
+| Paslaugos ir eiga žemiau – įprasto išdėstymo | P2 |
+| Puslapis sunkesnis už G2 (~790 KB kompiuteryje, ~540 KB telefone) | P2 |
+| 760–1199 px plotyje užrašas tik prie pasirinkto telefono ir Kontūro | P3 |
+| Pakeitus projekto kadrą, reikia perskaičiuoti grindų atspindį | P3 |
+
+Patikrinta: 14 pločių (320–1920 px), axe viršuje ir apačioje 1440 ir 390 px – 0, visi šeši darbai pele, klaviatūros eilė, lietimas, forma (klaidos, nieko nesiunčia), sumažintas judesys, WebKit (vaizdas ir pasirinkimas). Nepatikrinta: tikras telefonas, tikras „Safari“, „Firefox“, ekrano skaityklė, `gate` ir regresinis rinkinys – šis puslapis dar neįtrauktas.
 
 ## 3.1 etapas: eskizai
 - Peržiūra: https://ehodazas.github.io/idento-prototipai/g3-eskizai/a/ ir https://ehodazas.github.io/idento-prototipai/g3-eskizai/b/ (`/en/` – angliškai).
