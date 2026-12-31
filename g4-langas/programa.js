@@ -163,7 +163,7 @@
   });
   pz.addEventListener('cancel', e => { e.preventDefault(); close(); }); pz.addEventListener('click', e => { if (e.target === pz) close(); });
   $('[data-x]', pz).onclick = close; $$('[data-go]', pz).forEach(b => { b.onclick = () => go(+b.dataset.go); });
-  $$('[data-w]', pz).forEach(b => { b.onclick = () => { if (+b.dataset.w !== width || stage.dataset.b === 'klaida') start(+b.dataset.w); }; }); addEventListener('resize', fit);
+  $$('[data-w]', pz).forEach(b => { b.onclick = () => { if (+b.dataset.w !== width || stage.dataset.b === 'klaida') start(+b.dataset.w); }; }); new ResizeObserver(() => requestAnimationFrame(fit)).observe(stage);
   $('[data-live]', pz).onclick = () => { mode(true); $('[data-w][aria-pressed=true]', pz).focus({ preventScroll: true }); };
   $('[data-kadrai]', pz).onclick = () => { mode(false); $('[data-live]', pz).focus({ preventScroll: true }); };
   $('.leap', pz).onclick = () => $('[data-x]', pz).focus();

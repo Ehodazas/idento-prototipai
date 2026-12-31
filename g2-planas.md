@@ -389,6 +389,9 @@
 - Atsarginė kopija: privati saugykla `Ehodazas/idento-studio` (šaltiniai, testai, dokumentai, visos šakos). Prieš įkeliant visa Git istorija patikrinta dėl raktų ir slaptažodžių – nerasta.
 - Kontūro nuolaidų neatitikimas aprašytas pagal 2026-12-25 ataskaitą, iš naujo netikrintas.
 
+## „Ąžuolo Baldai“: V3 pakeista nauja versija (2026-12-31)
+Savininko sprendimas: vietoj `azuolo-baldai-v3` rodoma https://ehodazas.github.io/azuolo-baldai/. Pakeista `/g3/` ir `/g4-langas/` (LT ir EN): nuorodos, visi kadrai, medienos nuotraukos ir jų autoriai, tekstai, spalvos (miško žalia vietoj bordo), „Lango“ salės vaizdas ir atspindžiai. Šešios konfigūratoriaus kainos patikrintos gyvoje svetainėje – sutampa. Kartu pataisyta sena klaida: įjungus sumažintą judesį, gyva peržiūra kompiuteryje būdavo tuščia. Nepakeista: G2-2 ir ankstesni prototipai – juose lieka V3.
+
 ## Alternatyva „Langas“ (2026-12-30)
 Peržiūra: https://ehodazas.github.io/idento-prototipai/g4-langas/ (`/en/` – angliškai). Šaka `g3-langas`.
 
